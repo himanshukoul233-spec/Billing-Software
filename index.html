@@ -2006,7 +2006,7 @@ async function loadAdminOrders(){
  const [pickup,catalog,shops]=await Promise.all([
   db.from("bazaar_pickup_orders").select("*").order("created_at",{ascending:false}).limit(500),
   db.from("bazaar_catalog_orders").select("*").order("created_at",{ascending:false}).limit(500),
-  db.from("shops").select("id,name,owner_name,phone,owner_id")
+  db.from("shops").select("id,name")
  ]);
  if(pickup.error||catalog.error){
   const err=pickup.error||catalog.error;
@@ -2015,6 +2015,8 @@ async function loadAdminOrders(){
   return;
  }
  const shopMap=new Map((shops.data||[]).map(x=>[String(x.id),x]));
+ if(shops.error){console.warn("Admin Bazaar shop-name lookup failed:",shops.error.message);}
+
  // Pickup item rows live in a separate table; fetch them explicitly for Admin order details.
  const pickupIds=(pickup.data||[]).map(o=>o.id).filter(Boolean);
  let pickupItemsByOrder=new Map();
@@ -2053,7 +2055,7 @@ async function loadAdminOrders(){
   const pickupItems=Array.isArray(o.bazaar_pickup_order_items)?o.bazaar_pickup_order_items.map(i=>(i.product_name||'Item')+' × '+(i.quantity||1)+' '+(i.unit||'')+(i.line_total!=null?' (₹'+Number(i.line_total).toFixed(2)+')':'')).join(', '):'';
   return `<div class="card" style="border:1px solid #e5e7eb;margin:10px 0">
    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${adminEscape(o._type)} · Order ${adminEscape(no)}</b><b>${adminEscape(status)}</b></div>
-   <p><b>Shop:</b> ${adminEscape(sh.name||'Shop ID: '+(o.shop_id||'-'))} · Owner: ${adminEscape(sh.owner_name||'-')}</p>
+   <p><b>दुकान:</b> ${adminEscape(sh.name||o.shop_name||'दुकान का नाम उपलब्ध नहीं')}</p>
    <p><b>Customer:</b> ${adminEscape(o.customer_name||'Customer')} · ${adminEscape(o.customer_phone||'-')}</p>
    <p><b>Items:</b> ${adminEscape(items||pickupItems||o.category||'Details not available')}</p>
    <p><b>Order Amount:</b> ₹${amount.toFixed(2)} · <b>Payment:</b> ${adminEscape(o.payment_method||'-')} / ${adminEscape(o.payment_status||'-')}</p>
@@ -2061,6 +2063,7 @@ async function loadAdminOrders(){
    <p><b>Commission:</b> ${isDone?'₹1 VyaparBook + ₹1 Shopkeeper':'₹0 (order complete hone par count hoga)'}</p>
   </div>`;
  }).join('');
+ if(shops.error){box.insertAdjacentHTML('afterbegin','<p class="notice">दुकान के नाम लोड नहीं हुए: '+adminEscape(shops.error.message)+'</p>');}
 }
 window.loadAdminOrders=loadAdminOrders;
 
@@ -4791,7 +4794,7 @@ document.addEventListener('DOMContentLoaded',mfInitPads);setTimeout(mfInitPads,5
  const cat=$('vbCatalogCategory'),search=$('vbCatalogSearch'),results=$('vbCatalogResults'),selected=$('vbCatalogSelected');
  if(!cat||!window.VB_BAZAAR_CATALOG_MASTER)return;
  const master=window.VB_BAZAAR_CATALOG_MASTER;
- const titles={kirana:'Kirana & Grocery',cosmetics:'Cosmetics & Beauty',hosiery:'Hosiery & Clothing',medical:'Medical & Pharmacy',mobile:'Mobile & Electronics',electrical:'Electrical Items',lights:'Lights & Lighting',hardware:'Hardware & Tools',stationery:'Stationery & School',home_kitchen:'Home & Kitchen',samosa_kachori:'Samosa & Kachori',mithai:'Mithai',optical:'Optical & Eyewear',home:'Home Care & Cleaning',kitchen:'Kitchenware & Appliances',fruits:'Fruits & Vegetables'};
+ const titles={kirana:'Kirana & Grocery',cosmetics:'Cosmetics & Beauty',hosiery:'Hosiery & Clothing',medical:'Medical & Pharmacy',mobile:'Mobile & Electronics',electrical:'Electrical Items',lights:'Lights & Lighting',hardware:'Hardware & Tools',stationery:'Stationery & School',home_kitchen:'Home & Kitchen',samosa_kachori:'Samosa & Kachori',mithai:'Mithai',optical:'Optical & Eyewear',electronics:'Electronics & Gadgets',clothing:'Clothing & Fashion',general_store:'General Store & Daily Needs'};
  cat.innerHTML='<option value="">Category chunein</option>'+[...new Set(master.map(x=>x.category))].map(c=>`<option value="${c}">${titles[c]||c}</option>`).join('');
  let chosen=null;
  function draw(){const c=cat.value,q=(search.value||'').trim().toLowerCase();let rows=master.filter(x=>(!c||x.category===c)&&(!q||x.name.toLowerCase().includes(q))).slice(0,100);results.innerHTML=rows.length?rows.map((x,i)=>`<button type="button" data-master-index="${master.indexOf(x)}" style="display:block;width:100%;text-align:left;margin:4px 0;background:#fff;color:#1e293b;border:1px solid #e2e8f0">${x.name}<small style="display:block;color:#64748b">${titles[x.category]||x.category} · ${x.unit}</small></button>`).join(''):'<span class="muted">Koi item nahi mila. Dusra naam search karein.</span>';}
