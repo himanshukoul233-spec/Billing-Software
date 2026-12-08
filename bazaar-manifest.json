@@ -1,0 +1,32 @@
+{
+  "id": "./bazaar.html",
+  "name": "VyaparBook Bazaar",
+  "short_name": "Bazaar",
+  "description": "Find nearby shops and order from VyaparBook Bazaar.",
+  "start_url": "./bazaar.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#172554",
+  "icons": [
+    {
+      "src": "./icons/bazaar-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/bazaar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/bazaar-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
