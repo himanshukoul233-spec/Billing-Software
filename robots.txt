@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://himanshukoul233-spec.github.io/Billing-Software/sitemap.xml
