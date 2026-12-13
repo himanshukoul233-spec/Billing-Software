@@ -80,6 +80,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 <label class="field">Visibility<select id="sApproval"><option value="approved">Approved / Live</option><option value="hidden">Hidden</option><option value="pending">Pending</option></select></label>
  <label class="field">₹499 Fee Status<select id="sPaymentStatus"><option value="paid">Paid / Verified</option><option value="waived">Waived by Admin</option><option value="pending">Pending</option></select></label></div>
 <button class="primary" style="margin-top:10px" onclick="saveStall()">Save Stall</button> <button class="secondary" onclick="resetStallForm()">New Stall</button><p id="stallMsg" class="muted"></p><div id="adminStallList"></div></div>
+<div class="panel"><h3>Registration Overview</h3>
+<div class="quick" style="margin:8px 0">
+  <div class="panel" style="margin:0;text-align:center"><div class="muted">Today</div><b id="todayTotal">0</b><div class="muted">Applications</div></div>
+  <div class="panel" style="margin:0;text-align:center"><div class="muted">Today's Shops</div><b id="todayShops">0</b></div>
+  <div class="panel" style="margin:0;text-align:center"><div class="muted">Today's Thelas</div><b id="todayThelas">0</b></div>
+  <div class="panel" style="margin:0;text-align:center"><div class="muted">All Applications</div><b id="allApplications">0</b></div>
+</div>
+<div class="muted">Counts are for the selected Mela. Each application row below shows the owner's name, mobile number, business name, stall type and payment status.</div>
+</div>
 <div class="panel"><h3>Vendor Applications</h3><div id="applicationList" class="muted">Loading...</div></div></section>
 <div class="foot">Vyapar Mela • Vyapar Book Bazaar</div></main>
 <script>
@@ -162,7 +171,14 @@ async function deleteStall(id){if(!confirm('Delete this stall?'))return;const {e
 async function loadApplications(){
  if(!admin||!activeEvent)return;const {data,error}=await db.from('mela_applications').select('*').eq('event_id',activeEvent.id).order('created_at',{ascending:false});
  if(error){$('applicationList').textContent=error.message;return}
- $('applicationList').innerHTML=(data||[]).map(a=>`<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">${esc(a.phone)} · ${esc(catName(a.category))} · ${esc(a.chhatri_number||'Canopy number pending')} · ${esc(a.status)}<br>Fee: ₹${esc(a.registration_fee||499)} · Payment: <b>${esc(a.payment_status||'pending')}</b>${a.payment_reference?' · UTR: '+esc(a.payment_reference):''}</div></div><div>${a.payment_status!=='paid'?`<button class="secondary" data-paid="${esc(a.id)}">Verify ₹499</button> `:''}<button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`).join('')||'No applications yet.';
+ const apps=data||[];
+ const todayKey=new Date().toLocaleDateString('en-CA');
+ const todayApps=apps.filter(a=>new Date(a.created_at).toLocaleDateString('en-CA')===todayKey);
+ $('todayTotal').textContent=todayApps.length;
+ $('todayShops').textContent=todayApps.filter(a=>a.stall_type==='shop').length;
+ $('todayThelas').textContent=todayApps.filter(a=>a.stall_type==='thela').length;
+ $('allApplications').textContent=apps.length;
+ $('applicationList').innerHTML=apps.map(a=>`<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">${esc(a.phone)} · ${esc(catName(a.category))} · ${esc(a.chhatri_number||'Canopy number pending')} · ${esc(a.status)}<br>Fee: ₹${esc(a.registration_fee||499)} · Payment: <b>${esc(a.payment_status||'pending')}</b>${a.payment_reference?' · UTR: '+esc(a.payment_reference):''}</div></div><div>${a.payment_status!=='paid'?`<button class="secondary" data-paid="${esc(a.id)}">Verify ₹499</button> `:''}<button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`).join('')||'No applications yet.';
  $('applicationList').querySelectorAll('[data-paid]').forEach(b=>b.addEventListener('click',()=>verifyApplicationPayment(b.dataset.paid)));
   $('applicationList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>approveApplication(b.dataset.approve)));
  $('applicationList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>rejectApplication(b.dataset.reject)));
