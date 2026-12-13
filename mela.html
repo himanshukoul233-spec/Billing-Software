@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12336f"><title>Vyapar Mela | Vyapar Book Bazaar</title>
@@ -31,67 +31,151 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .row{padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}.notice{background:#fff7db;color:#854d0e;padding:11px;border-radius:10px;font-size:12px;margin:10px 0}
 .foot{text-align:center;padding:24px;color:#94a3b8;font-size:11px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:155px}}
+@media(max-width:420px){.quick{grid-template-columns:repeat(2,1fr)}}
 </style></head>
 <body>
-<header class="hero"><div class="top"><div class="brand">VYAPAR BOOK BAZAAR PRESENTS</div><button class="back" onclick="location.href='./index.html'">← Bazaar</button></div>
-<h1>🎡 Vyapar Mela</h1><p>मेले की रौनक अब आपके मोबाइल में — दुकानें, ठेले और छतरी नंबर एक ही जगह।</p>
-<div class="search"><input id="search" placeholder="छतरी नंबर, दुकान या सामान खोजें…" oninput="renderStalls()"><button onclick="renderStalls()">खोजें</button></div></header>
+<header class="hero"><div class="top"><div class="brand">VYAPAR BOOK BAZAAR PRESENTS</div><button class="back" onclick="location.href='./index.html'">← Back to Bazaar</button></div>
+<h1>🎡 Vyapar Mela</h1><p>Discover fair stalls, street vendors, products and canopy numbers — from anywhere in India.</p>
+<div class="search"><input id="search" placeholder="Search canopy number, stall, shop or product..." oninput="renderStalls()"><button onclick="renderStalls()">Search</button></div></header>
 <main class="wrap">
-<div class="quick"><button onclick="setType('all')"><b>🎪</b>सभी स्टॉल</button><button onclick="setType('shop')"><b>🏬</b>दुकानें</button><button onclick="setType('thela')"><b>🛺</b>ठेले</button><button onclick="document.getElementById('mapArea').scrollIntoView({behavior:'smooth'})"><b>🗺️</b>मैप</button></div>
-<div class="head"><h2 id="eventTitle">मेला लोड हो रहा है…</h2><span id="eventPlace" class="muted"></span></div>
-<div class="head"><h2>कैटेगरी से खोजें</h2><span id="count" class="muted">0 स्टॉल</span></div><div id="categories" class="cats"></div>
-<div class="tabs"><button id="allTab" class="active" onclick="setType('all')">सभी</button><button id="shopTab" onclick="setType('shop')">दुकानें</button><button id="thelaTab" onclick="setType('thela')">ठेले</button></div>
-<div id="stallGrid" class="grid"><div class="empty">मेले की जानकारी लोड हो रही है…</div></div>
-<div id="mapArea" class="panel"><h3>🗺️ मेला ग्राउंड मैप</h3><p class="muted">वास्तविक ग्राउंड नक्शा उपलब्ध होने पर यहाँ जोड़ा जाएगा। अभी छतरी नंबर से स्टॉल खोजें।</p></div>
-<div class="panel"><h3>आपकी दुकान या ठेला मेले में है?</h3><p class="muted">अपनी जानकारी भेजें। Admin की मंजूरी के बाद ही स्टॉल ग्राहकों को दिखाई देगा।</p><button class="primary" onclick="toggleApply()">दुकान / ठेला रजिस्टर करें</button></div>
-<section id="applyPanel" class="panel hidden"><h3>मेला स्टॉल आवेदन</h3><div id="authArea"></div><div id="applyForm" class="hidden">
-<div class="form"><label class="field">स्टॉल प्रकार<select id="aType"><option value="shop">दुकान</option><option value="thela">ठेला</option></select></label><label class="field">छतरी नंबर (यदि मिला हो)<input id="aNumber" type="number" min="1" placeholder="101"></label>
-<label class="field">दुकान / ठेले का नाम<input id="aName"></label><label class="field">मालिक का नाम<input id="aOwner"></label><label class="field">मोबाइल नंबर<input id="aPhone" inputmode="numeric"></label><label class="field">कैटेगरी<select id="aCategory"></select></label>
-<label class="field full">पता / मेले में पहचान<input id="aAddress"></label><label class="field full">फोटो URL (वैकल्पिक)<input id="aPhoto" type="url" placeholder="https://..."></label><label class="field full">क्या सामान मिलता है?<textarea id="aDesc"></textarea></label></div>
-<button class="primary" style="margin-top:11px" onclick="submitApplication()">आवेदन भेजें</button><p id="applyMsg" class="muted"></p></div></section>
+<div class="quick">
+<button onclick="setType('all')"><b>🎪</b>All Stalls</button>
+<button onclick="setType('shop')"><b>🏬</b>Shops</button>
+<button onclick="setType('thela')"><b>🛺</b>Street Vendors</button>
+<button onclick="scrollToMap()"><b>🗺️</b>Ground Map</button>
+</div>
+<div class="notice">Mela listings are available nationwide. The 3 km distance limit applies only to the regular Bazaar, not to Vyapar Mela.</div>
+<div class="head"><h2 id="eventTitle">Loading fair...</h2><span id="eventPlace" class="muted"></span></div>
+<div class="head"><h2>Browse by Category</h2><span id="count" class="muted">0 stalls</span></div>
+<div id="categories" class="cats"></div>
+<div class="tabs"><button id="allTab" class="active" onclick="setType('all')">All</button><button id="shopTab" onclick="setType('shop')">Shops</button><button id="thelaTab" onclick="setType('thela')">Street Vendors</button></div>
+<div id="stallGrid" class="grid"><div class="empty">Loading fair listings...</div></div>
+<div id="mapArea" class="panel"><h3>🗺️ Fair Ground Map</h3><p class="muted">The interactive ground map will appear here when the fair organiser provides the actual layout or map image. Use the canopy number and search above to locate a stall for now.</p></div>
+<div class="panel"><h3>Is your shop or cart part of this fair?</h3><p class="muted">Submit your stall details. Your listing will become public only after admin approval.</p><button class="primary" onclick="toggleApply()">Register a Stall</button></div>
+<section id="applyPanel" class="panel hidden"><h3>Stall Registration</h3><div id="authArea"></div><div id="applyForm" class="hidden">
+<div class="form">
+<label class="field">Stall Type<select id="aType"><option value="shop">Shop</option><option value="thela">Street Vendor / Cart</option></select></label>
+<label class="field">Canopy Number (if assigned)<input id="aNumber" type="number" min="1" placeholder="101"></label>
+<label class="field">Business / Stall Name<input id="aName"></label><label class="field">Owner Name<input id="aOwner"></label>
+<label class="field">Mobile Number<input id="aPhone" inputmode="numeric"></label><label class="field">Category<select id="aCategory"></select></label>
+<label class="field full">Address / Stall Location<input id="aAddress"></label><label class="field full">Photo URL (optional)<input id="aPhoto" type="url" placeholder="https://..."></label>
+<label class="field full">Products / Description<textarea id="aDesc"></textarea></label></div>
+<button class="primary" style="margin-top:11px" onclick="submitApplication()">Submit Application</button><p id="applyMsg" class="muted"></p></div></section>
 <section id="adminPanel" class="hidden"><div class="head"><h2>🛡️ Mela Admin Dashboard</h2><button class="secondary" onclick="logout()">Logout</button></div>
-<div class="panel"><h3>मेला बनाएँ / अपडेट करें</h3><div class="form">
-<label class="field full">मेले का नाम<input id="eName"></label><label class="field">वर्ष<input id="eYear" type="number"></label><label class="field">स्थान<input id="eLocation"></label>
-<label class="field">शुरू तारीख<input id="eStart" type="date"></label><label class="field">अंत तारीख<input id="eEnd" type="date"></label><label class="field">स्थिति<select id="eStatus"><option value="draft">तैयारी</option><option value="live">Live</option><option value="ended">समाप्त</option><option value="archived">Archive</option></select></label><label class="field full">विवरण<textarea id="eDesc"></textarea></label></div>
-<button class="primary" style="margin-top:10px" onclick="saveEvent()">मेला सेव करें</button><select id="eventSelect" onchange="selectEvent(this.value)" style="width:100%;padding:10px;margin-top:10px;border:1px solid #cbd5e1;border-radius:8px"></select><p id="eventMsg" class="muted"></p></div>
-<div class="panel"><h3>स्टॉल जोड़ें / संपादित करें</h3><div class="form">
-<label class="field">प्रकार<select id="sType"><option value="shop">दुकान</option><option value="thela">ठेला</option></select></label><label class="field">छतरी नंबर<input id="sNumber" type="number" min="1"></label>
-<label class="field">नाम<input id="sName"></label><label class="field">मालिक<input id="sOwner"></label><label class="field">फोन<input id="sPhone" inputmode="numeric"></label><label class="field">कैटेगरी<select id="sCategory"></select></label>
-<label class="field full">पता / जगह<input id="sAddress"></label><label class="field full">फोटो URL<input id="sPhoto" type="url"></label><label class="field full">विवरण<textarea id="sDesc"></textarea></label><label class="field">Visibility<select id="sApproval"><option value="approved">Approved / Live</option><option value="hidden">Hidden</option><option value="pending">Pending</option></select></label></div>
-<button class="primary" style="margin-top:10px" onclick="saveStall()">स्टॉल सेव करें</button> <button class="secondary" onclick="resetStallForm()">नया स्टॉल</button><p id="stallMsg" class="muted"></p><div id="adminStallList"></div></div>
-<div class="panel"><h3>दुकानदारों के आवेदन</h3><div id="applicationList" class="muted">लोड हो रहा है…</div></div></section>
+<div class="panel"><h3>Create / Update Fair</h3><div class="form">
+<label class="field full">Fair Name<input id="eName"></label><label class="field">Year<input id="eYear" type="number"></label><label class="field">City / Location<input id="eLocation"></label>
+<label class="field">Start Date<input id="eStart" type="date"></label><label class="field">End Date<input id="eEnd" type="date"></label>
+<label class="field">Status<select id="eStatus"><option value="draft">Draft</option><option value="live">Live</option><option value="ended">Ended</option><option value="archived">Archived</option></select></label>
+<label class="field full">Description<textarea id="eDesc"></textarea></label></div>
+<button class="primary" style="margin-top:10px" onclick="saveEvent()">Save Fair</button>
+<select id="eventSelect" onchange="selectEvent(this.value)" style="width:100%;padding:10px;margin-top:10px;border:1px solid #cbd5e1;border-radius:8px"></select><p id="eventMsg" class="muted"></p></div>
+<div class="panel"><h3>Add / Edit Stall</h3><div class="form">
+<label class="field">Type<select id="sType"><option value="shop">Shop</option><option value="thela">Street Vendor / Cart</option></select></label><label class="field">Canopy Number<input id="sNumber" type="number" min="1"></label>
+<label class="field">Business Name<input id="sName"></label><label class="field">Owner Name<input id="sOwner"></label>
+<label class="field">Phone<input id="sPhone" inputmode="numeric"></label><label class="field">Category<select id="sCategory"></select></label>
+<label class="field full">Address / Location<input id="sAddress"></label><label class="field full">Photo URL<input id="sPhoto" type="url"></label>
+<label class="field full">Products / Description<textarea id="sDesc"></textarea></label>
+<label class="field">Visibility<select id="sApproval"><option value="approved">Approved / Live</option><option value="hidden">Hidden</option><option value="pending">Pending</option></select></label></div>
+<button class="primary" style="margin-top:10px" onclick="saveStall()">Save Stall</button> <button class="secondary" onclick="resetStallForm()">New Stall</button><p id="stallMsg" class="muted"></p><div id="adminStallList"></div></div>
+<div class="panel"><h3>Vendor Applications</h3><div id="applicationList" class="muted">Loading...</div></div></section>
 <div class="foot">Vyapar Mela • Vyapar Book Bazaar</div></main>
 <script>
 const SUPABASE_URL='https://fhxyeccekxbwergdwthx.supabase.co';
 const SUPABASE_KEY='sb_publishable_Zu3FsfPnBuhjh9l_4TfWYw_v7-MWH62';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const CATS=[['all','सभी कैटेगरी'],['mobile','मोबाइल / इलेक्ट्रॉनिक्स'],['clothing','कपड़े / फैशन'],['jewellery','ज्वेलरी'],['food','खाना / फास्ट फूड'],['sweets','मिठाई'],['toys','खिलौने / गिफ्ट'],['home','घर का सामान'],['cosmetics','कॉस्मेटिक्स'],['vegetables','फल / सब्जियाँ'],['electrical','इलेक्ट्रिकल / टूल्स'],['other','अन्य']];
+const CATS=[['all','All Categories'],['mobile','Mobile / Electronics'],['clothing','Clothing / Fashion'],['jewellery','Jewellery'],['food','Food / Fast Food'],['sweets','Sweets'],['toys','Toys / Gifts'],['home','Home Goods'],['cosmetics','Cosmetics'],['vegetables','Fruits / Vegetables'],['electrical','Electrical / Tools'],['other','Other']];
 let events=[],activeEvent=null,stalls=[],typeFilter='all',catFilter='all',admin=false,user=null,editingStall=null;
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function catName(k){return CATS.find(c=>c[0]===k)?.[1]||k}
-function fillCats(){ $('categories').innerHTML=CATS.map(c=>'<button class="cat '+(c[0]==='all'?'active':'')+'" onclick="setCat(\\''+c[0]+'\\',this)">'+c[1]+'</button>').join('');['aCategory','sCategory'].forEach(id=>$(id).innerHTML=CATS.filter(c=>c[0]!=='all').map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join(''))}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function catName(k){return CATS.find(c=>c[0]===k)?.[1]||k||'Other'}
+function fillCats(){
+ $('categories').innerHTML=CATS.map(c=>`<button class="cat ${c[0]==='all'?'active':''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
+ $('categories').querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.cat,b)));
+ ['aCategory','sCategory'].forEach(id=>$(id).innerHTML=CATS.filter(c=>c[0]!=='all').map(c=>`<option value="${c[0]}">${c[1]}</option>`).join(''));
+}
 function setCat(c,el){catFilter=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');renderStalls()}
 function setType(t){typeFilter=t;['allTab','shopTab','thelaTab'].forEach(id=>$(id).classList.remove('active'));$(t==='all'?'allTab':t==='shop'?'shopTab':'thelaTab').classList.add('active');renderStalls()}
+function scrollToMap(){$('mapArea').scrollIntoView({behavior:'smooth',block:'start'})}
 function toggleApply(){$('applyPanel').classList.toggle('hidden');checkAuth()}
-async function loadEvents(){const {data,error}=await db.from('mela_events').select('*').order('year',{ascending:false});if(error){$('eventTitle').textContent='मेला जानकारी उपलब्ध नहीं';$('stallGrid').innerHTML='<div class="empty">डेटाबेस कनेक्शन नहीं हो पाया।</div>';return}events=data||[];activeEvent=admin?(events[0]||null):(events.find(e=>e.status==='live')||null);if(!activeEvent){$('eventTitle').textContent='अगले मेले की तैयारी';$('eventPlace').textContent='अभी कोई मेला Live नहीं है';$('stallGrid').innerHTML='<div class="empty">अभी कोई मेला Live नहीं है। Admin द्वारा मेला Live करते ही approved दुकानें और ठेले यहाँ दिखाई देंगे।</div>';if(admin)renderEventSelect();return}await selectEvent(activeEvent.id)}
-function renderEventSelect(){$('eventSelect').innerHTML=events.map(e=>'<option value="'+e.id+'" '+(activeEvent?.id===e.id?'selected':'')+'>'+esc(e.name)+' ('+e.year+')</option>').join('')}
-async function selectEvent(id){activeEvent=events.find(e=>e.id===id)||null;if(!activeEvent)return;$('eventTitle').textContent=activeEvent.name;$('eventPlace').textContent=activeEvent.location||'';if(admin){$('eName').value=activeEvent.name;$('eYear').value=activeEvent.year;$('eLocation').value=activeEvent.location||'';$('eStart').value=activeEvent.starts_on||'';$('eEnd').value=activeEvent.ends_on||'';$('eStatus').value=activeEvent.status;$('eDesc').value=activeEvent.description||'';renderEventSelect()}const {data,error}=await db.from('mela_stalls').select('*').eq('event_id',activeEvent.id).order('chhatri_number');if(error){$('stallGrid').innerHTML='<div class="empty">स्टॉल लोड नहीं हो सके।</div>';return}stalls=data||[];renderStalls();if(admin){renderAdminStalls();loadApplications()}}
-function renderStalls(){const q=$('search').value.trim().toLowerCase();const list=stalls.filter(s=>(admin||s.approval_status==='approved')&&(typeFilter==='all'||s.stall_type===typeFilter)&&(catFilter==='all'||s.category===catFilter)&&(!q||[s.chhatri_number,s.business_name,s.category,s.description,s.address].join(' ').toLowerCase().includes(q)));$('count').textContent=list.length+' स्टॉल';$('stallGrid').innerHTML=list.length?list.map(s=>'<article class="stall"><div class="photo">'+(s.photo_url?'<img src="'+esc(s.photo_url)+'" alt="'+esc(s.business_name)+'" loading="lazy" onerror="this.parentElement.textContent=\\'🎪\\'">':(s.stall_type==='thela'?'🛺':'🏬'))+'</div><div class="body"><span class="number">छतरी नं. '+s.chhatri_number+'</span><h3>'+esc(s.business_name)+'</h3><div class="desc">'+esc(s.description||catName(s.category))+'</div><div class="meta">'+(s.stall_type==='thela'?'🛺 ठेला':'🏬 दुकान')+' · '+esc(catName(s.category))+'</div>'+(admin?'<div class="muted">स्थिति: '+s.approval_status+'</div>':'')+'<div class="actions">'+(s.phone?'<a href="tel:'+esc(s.phone)+'">📞 कॉल</a>':'')+'<button onclick="showDetails(\\''+s.id+'\\')">विवरण</button></div></div></article>').join(''):'<div class="empty">इस खोज में कोई स्टॉल नहीं मिला। दूसरा नाम या छतरी नंबर खोजें।</div>'}
-function showDetails(id){const s=stalls.find(x=>x.id===id);alert('छतरी नं. '+s.chhatri_number+'\\n'+s.business_name+'\\n'+catName(s.category)+'\\n'+(s.description||'')+'\\n'+(s.address||'')+'\\n'+(s.phone?'फोन: '+s.phone:''))}
-async function checkAuth(){const {data}=await db.auth.getSession();user=data.session?.user||null;$('authArea').innerHTML=user?'लॉगिन: '+esc(user.email||'आपका अकाउंट'):'<div class="form"><label class="field full">ईमेल<input id="loginEmail" type="email"></label><label class="field full">पासवर्ड<input id="loginPass" type="password"></label></div><button class="secondary" onclick="login()">Login</button> <button class="secondary" onclick="signup()">नया अकाउंट</button><p class="muted">आवेदन भेजने के लिए लॉगिन जरूरी है।</p>';$('applyForm').classList.toggle('hidden',!user)}
+async function loadEvents(){
+ const {data,error}=await db.from('mela_events').select('*').order('year',{ascending:false});
+ if(error){$('eventTitle').textContent='Fair information unavailable';$('stallGrid').innerHTML='<div class="empty">Unable to connect to fair listings. Please try again later.</div>';return}
+ events=data||[];activeEvent=admin?(events[0]||null):(events.find(e=>e.status==='live')||null);
+ if(!activeEvent){$('eventTitle').textContent='Coming Soon';$('eventPlace').textContent='No fair is live right now';$('stallGrid').innerHTML='<div class="empty">No fair is live right now. Approved stalls will appear here when the organiser publishes a fair.</div>';if(admin)renderEventSelect();return}
+ await selectEvent(activeEvent.id)
+}
+function renderEventSelect(){$('eventSelect').innerHTML=events.map(e=>`<option value="${esc(e.id)}" ${activeEvent?.id===e.id?'selected':''}>${esc(e.name)} (${esc(e.year)})</option>`).join('')}
+async function selectEvent(id){
+ activeEvent=events.find(e=>e.id===id)||null;if(!activeEvent)return;
+ $('eventTitle').textContent=activeEvent.name;$('eventPlace').textContent=activeEvent.location||'';
+ if(admin){$('eName').value=activeEvent.name||'';$('eYear').value=activeEvent.year||'';$('eLocation').value=activeEvent.location||'';$('eStart').value=activeEvent.starts_on||'';$('eEnd').value=activeEvent.ends_on||'';$('eStatus').value=activeEvent.status||'draft';$('eDesc').value=activeEvent.description||'';renderEventSelect()}
+ const {data,error}=await db.from('mela_stalls').select('*').eq('event_id',activeEvent.id).order('chhatri_number');
+ if(error){$('stallGrid').innerHTML='<div class="empty">Unable to load stalls. Please check database permissions.</div>';return}
+ stalls=data||[];renderStalls();if(admin){renderAdminStalls();loadApplications()}
+}
+function renderStalls(){
+ const q=$('search').value.trim().toLowerCase();
+ const list=stalls.filter(s=>(admin||s.approval_status==='approved')&&(typeFilter==='all'||s.stall_type===typeFilter)&&(catFilter==='all'||s.category===catFilter)&&(!q||[s.chhatri_number,s.business_name,s.category,s.description,s.address,s.owner_name].join(' ').toLowerCase().includes(q)));
+ $('count').textContent=`${list.length} stalls`;
+ $('stallGrid').innerHTML=list.length?list.map(s=>`<article class="stall"><div class="photo">${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.business_name)}" loading="lazy" onerror="this.parentElement.textContent='🎪'">`:s.stall_type==='thela'?'🛺':'🏬'}</div><div class="body"><span class="number">Canopy No. ${esc(s.chhatri_number??'Not assigned')}</span><h3>${esc(s.business_name)}</h3><div class="desc">${esc(s.description||catName(s.category))}</div><div class="meta">${s.stall_type==='thela'?'🛺 Street Vendor':'🏬 Shop'} · ${esc(catName(s.category))}</div>${admin?`<div class="muted">Status: ${esc(s.approval_status)}</div>`:''}<div class="actions">${s.phone?`<a href="tel:${esc(s.phone)}">Call</a>`:''}<button type="button" data-details="${esc(s.id)}">Details</button></div></div></article>`).join(''):'<div class="empty">No stalls found. Try another name, category or canopy number.</div>';
+ $('stallGrid').querySelectorAll('[data-details]').forEach(b=>b.addEventListener('click',()=>showDetails(b.dataset.details)));
+}
+function showDetails(id){const s=stalls.find(x=>x.id===id);if(!s)return;alert(`Canopy No. ${s.chhatri_number||'Not assigned'}\n${s.business_name}\n${catName(s.category)}\n${s.description||''}\n${s.address||''}\n${s.phone?'Phone: '+s.phone:''}`)}
+async function checkAuth(){
+ const {data}=await db.auth.getSession();user=data.session?.user||null;
+ $('authArea').innerHTML=user?`Logged in: ${esc(user.email||'Account')}`:`<div class="form"><label class="field full">Email<input id="loginEmail" type="email"></label><label class="field full">Password<input id="loginPass" type="password"></label></div><button class="secondary" onclick="login()">Login</button> <button class="secondary" onclick="signup()">Create Account</button><p class="muted">Login is required to submit a stall application.</p>`;
+ $('applyForm').classList.toggle('hidden',!user)
+}
 async function login(){const {error}=await db.auth.signInWithPassword({email:$('loginEmail').value,password:$('loginPass').value});if(error)alert(error.message);await checkAuth()}
-async function signup(){const email=$('loginEmail').value,password=$('loginPass').value;if(password.length<6)return alert('कम से कम 6 अक्षर का पासवर्ड रखें।');const {error}=await db.auth.signUp({email,password});alert(error?.message||'अकाउंट बनाया गया। Email verification की जरूरत हो तो पहले ईमेल verify करें।');await checkAuth()}
-async function submitApplication(){if(!user||!activeEvent)return alert('पहले login करें और Live मेला चुनें।');const p={event_id:activeEvent.id,stall_type:$('aType').value,chhatri_number:$('aNumber').value?Number($('aNumber').value):null,business_name:$('aName').value.trim(),owner_name:$('aOwner').value.trim(),phone:$('aPhone').value.trim(),category:$('aCategory').value,address:$('aAddress').value.trim(),photo_url:$('aPhoto').value.trim()||null,description:$('aDesc').value.trim(),applicant_id:user.id};if(!p.business_name||!p.owner_name||!/^\\d{10}$/.test(p.phone))return alert('नाम, मालिक और सही 10 अंकों का मोबाइल नंबर भरें।');const {error}=await db.from('mela_applications').insert(p);$('applyMsg').textContent=error?'आवेदन नहीं भेजा गया: '+error.message:'आवेदन भेज दिया गया। Admin की मंजूरी के बाद स्टॉल दिखाई देगा।'}
-async function saveEvent(){if(!admin)return;const p={name:$('eName').value.trim(),year:Number($('eYear').value)||new Date().getFullYear(),location:$('eLocation').value.trim(),starts_on:$('eStart').value||null,ends_on:$('eEnd').value||null,status:$('eStatus').value,description:$('eDesc').value.trim()};if(!p.name)return alert('मेले का नाम लिखें');const r=activeEvent?await db.from('mela_events').update(p).eq('id',activeEvent.id).select().single():await db.from('mela_events').insert({...p,created_by:user.id}).select().single();if(r.error){$('eventMsg').textContent=r.error.message;return}$('eventMsg').textContent='मेला सेव हो गया।';await loadEvents()}
-async function saveStall(){if(!admin||!activeEvent)return;const p={event_id:activeEvent.id,stall_type:$('sType').value,chhatri_number:Number($('sNumber').value),business_name:$('sName').value.trim(),owner_name:$('sOwner').value.trim(),phone:$('sPhone').value.trim(),category:$('sCategory').value,address:$('sAddress').value.trim(),photo_url:$('sPhoto').value.trim()||null,description:$('sDesc').value.trim(),approval_status:$('sApproval').value};if(!p.chhatri_number||!p.business_name)return alert('छतरी नंबर और दुकान का नाम जरूरी है');const r=editingStall?await db.from('mela_stalls').update(p).eq('id',editingStall):await db.from('mela_stalls').insert(p);$('stallMsg').textContent=r.error?r.error.message:'स्टॉल सेव हो गया।';if(!r.error){resetStallForm();await selectEvent(activeEvent.id)}}
+async function signup(){const email=$('loginEmail').value,password=$('loginPass').value;if(password.length<6)return alert('Password must be at least 6 characters.');const {error}=await db.auth.signUp({email,password});alert(error?.message||'Account created. Verify your email first if email verification is enabled.');await checkAuth()}
+async function submitApplication(){
+ if(!user||!activeEvent)return alert('Please log in and select a live fair first.');
+ const p={event_id:activeEvent.id,stall_type:$('aType').value,chhatri_number:$('aNumber').value?Number($('aNumber').value):null,business_name:$('aName').value.trim(),owner_name:$('aOwner').value.trim(),phone:$('aPhone').value.trim(),category:$('aCategory').value,address:$('aAddress').value.trim(),photo_url:$('aPhoto').value.trim()||null,description:$('aDesc').value.trim(),applicant_id:user.id};
+ if(!p.business_name||!p.owner_name||!/^\d{10}$/.test(p.phone))return alert('Enter the business name, owner name and a valid 10-digit mobile number.');
+ const {error}=await db.from('mela_applications').insert(p);$('applyMsg').textContent=error?'Application failed: '+error.message:'Application submitted. It will be visible after admin approval.'
+}
+async function saveEvent(){
+ if(!admin)return;const p={name:$('eName').value.trim(),year:Number($('eYear').value)||new Date().getFullYear(),location:$('eLocation').value.trim(),starts_on:$('eStart').value||null,ends_on:$('eEnd').value||null,status:$('eStatus').value,description:$('eDesc').value.trim()};
+ if(!p.name)return alert('Enter the fair name.');
+ const r=activeEvent?await db.from('mela_events').update(p).eq('id',activeEvent.id).select().single():await db.from('mela_events').insert({...p,created_by:user.id}).select().single();
+ if(r.error){$('eventMsg').textContent=r.error.message;return}$('eventMsg').textContent='Fair saved.';await loadEvents()
+}
+async function saveStall(){
+ if(!admin||!activeEvent)return;const p={event_id:activeEvent.id,stall_type:$('sType').value,chhatri_number:Number($('sNumber').value),business_name:$('sName').value.trim(),owner_name:$('sOwner').value.trim(),phone:$('sPhone').value.trim(),category:$('sCategory').value,address:$('sAddress').value.trim(),photo_url:$('sPhoto').value.trim()||null,description:$('sDesc').value.trim(),approval_status:$('sApproval').value};
+ if(!p.chhatri_number||!p.business_name)return alert('Canopy number and business name are required.');
+ const r=editingStall?await db.from('mela_stalls').update(p).eq('id',editingStall):await db.from('mela_stalls').insert(p);
+ $('stallMsg').textContent=r.error?r.error.message:'Stall saved.';if(!r.error){resetStallForm();await selectEvent(activeEvent.id)}
+}
 function resetStallForm(){editingStall=null;['sNumber','sName','sOwner','sPhone','sAddress','sPhoto','sDesc'].forEach(id=>$(id).value='');$('sApproval').value='approved'}
-function renderAdminStalls(){$('adminStallList').innerHTML=stalls.map(s=>'<div class="row"><div><b>छतरी '+s.chhatri_number+' · '+esc(s.business_name)+'</b><div class="muted">'+s.approval_status+'</div></div><div><button class="secondary" onclick="editStall(\\''+s.id+'\\')">Edit</button> <button class="danger" onclick="deleteStall(\\''+s.id+'\\')">Delete</button></div></div>').join('')||'अभी कोई स्टॉल नहीं है।'}
-function editStall(id){const s=stalls.find(x=>x.id===id);editingStall=id;$('sType').value=s.stall_type;$('sNumber').value=s.chhatri_number;$('sName').value=s.business_name;$('sOwner').value=s.owner_name;$('sPhone').value=s.phone;$('sCategory').value=s.category;$('sAddress').value=s.address;$('sPhoto').value=s.photo_url||'';$('sDesc').value=s.description;$('sApproval').value=s.approval_status;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
-async function deleteStall(id){if(!confirm('क्या यह स्टॉल हटाना है?'))return;const {error}=await db.from('mela_stalls').delete().eq('id',id);if(error)alert(error.message);else await selectEvent(activeEvent.id)}
-async function loadApplications(){if(!admin||!activeEvent)return;const {data,error}=await db.from('mela_applications').select('*').eq('event_id',activeEvent.id).order('created_at',{ascending:false});if(error){$('applicationList').textContent=error.message;return}$('applicationList').innerHTML=(data||[]).map(a=>'<div class="row"><div><b>'+esc(a.business_name)+' · '+esc(a.owner_name)+'</b><div class="muted">'+a.phone+' · '+catName(a.category)+' · '+(a.chhatri_number||'छतरी नंबर बाकी')+' · '+a.status+'</div></div><div><button class="secondary" onclick="approveApplication(\\''+a.id+'\\')">Approve</button> <button class="danger" onclick="rejectApplication(\\''+a.id+'\\')">Reject</button></div></div>').join('')||'कोई नया आवेदन नहीं है।'}
-async function approveApplication(id){const {data:a,error}=await db.from('mela_applications').select('*').eq('id',id).single();if(error||!a)return alert(error?.message||'आवेदन नहीं मिला');const n=a.chhatri_number||Number(prompt('छतरी नंबर दर्ज करें, जैसे 101:'));if(!n)return;const ins=await db.from('mela_stalls').insert({event_id:a.event_id,stall_type:a.stall_type,chhatri_number:n,business_name:a.business_name,owner_name:a.owner_name,phone:a.phone,category:a.category,description:a.description,address:a.address,photo_url:a.photo_url,approval_status:'approved',created_by:a.applicant_id});if(ins.error)return alert('स्टॉल नहीं बना: '+ins.error.message);await db.from('mela_applications').update({status:'approved'}).eq('id',id);await selectEvent(activeEvent.id)}
+function renderAdminStalls(){
+ $('adminStallList').innerHTML=stalls.map(s=>`<div class="row"><div><b>Canopy ${esc(s.chhatri_number)} · ${esc(s.business_name)}</b><div class="muted">${esc(s.approval_status)}</div></div><div><button class="secondary" data-edit="${esc(s.id)}">Edit</button> <button class="danger" data-delete="${esc(s.id)}">Delete</button></div></div>`).join('')||'No stalls added yet.';
+ $('adminStallList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editStall(b.dataset.edit)));
+ $('adminStallList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteStall(b.dataset.delete)));
+}
+function editStall(id){const s=stalls.find(x=>x.id===id);if(!s)return;editingStall=id;$('sType').value=s.stall_type;$('sNumber').value=s.chhatri_number;$('sName').value=s.business_name;$('sOwner').value=s.owner_name;$('sPhone').value=s.phone;$('sCategory').value=s.category;$('sAddress').value=s.address;$('sPhoto').value=s.photo_url||'';$('sDesc').value=s.description||'';$('sApproval').value=s.approval_status;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+async function deleteStall(id){if(!confirm('Delete this stall?'))return;const {error}=await db.from('mela_stalls').delete().eq('id',id);if(error)alert(error.message);else await selectEvent(activeEvent.id)}
+async function loadApplications(){
+ if(!admin||!activeEvent)return;const {data,error}=await db.from('mela_applications').select('*').eq('event_id',activeEvent.id).order('created_at',{ascending:false});
+ if(error){$('applicationList').textContent=error.message;return}
+ $('applicationList').innerHTML=(data||[]).map(a=>`<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">${esc(a.phone)} · ${esc(catName(a.category))} · ${esc(a.chhatri_number||'Canopy number pending')} · ${esc(a.status)}</div></div><div><button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`).join('')||'No applications yet.';
+ $('applicationList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>approveApplication(b.dataset.approve)));
+ $('applicationList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>rejectApplication(b.dataset.reject)));
+}
+async function approveApplication(id){
+ const {data:a,error}=await db.from('mela_applications').select('*').eq('id',id).single();if(error||!a)return alert(error?.message||'Application not found.');
+ const n=a.chhatri_number||Number(prompt('Enter canopy number, for example 101:'));if(!n)return;
+ const ins=await db.from('mela_stalls').insert({event_id:a.event_id,stall_type:a.stall_type,chhatri_number:n,business_name:a.business_name,owner_name:a.owner_name,phone:a.phone,category:a.category,description:a.description,address:a.address,photo_url:a.photo_url,approval_status:'approved',created_by:a.applicant_id});
+ if(ins.error)return alert('Could not create stall: '+ins.error.message);
+ const upd=await db.from('mela_applications').update({status:'approved'}).eq('id',id);if(upd.error)alert('Stall created, but application status update failed: '+upd.error.message);await selectEvent(activeEvent.id)
+}
 async function rejectApplication(id){const {error}=await db.from('mela_applications').update({status:'rejected'}).eq('id',id);if(error)alert(error.message);else loadApplications()}
 async function logout(){await db.auth.signOut();location.reload()}
-async function init(){fillCats();const {data}=await db.auth.getSession();user=data.session?.user||null;if(user){const a=await db.rpc('is_vyapar_admin');admin=a.data===true}if(admin)$('adminPanel').classList.remove('hidden');await loadEvents();await checkAuth()}
+async function init(){
+ fillCats();$('search').addEventListener('keydown',e=>{if(e.key==='Enter')renderStalls()});
+ const {data}=await db.auth.getSession();user=data.session?.user||null;
+ if(user){const a=await db.rpc('is_vyapar_admin');admin=a.data===true}
+ if(admin)$('adminPanel').classList.remove('hidden');
+ await loadEvents();await checkAuth()
+}
 init();
 </script></body></html>
