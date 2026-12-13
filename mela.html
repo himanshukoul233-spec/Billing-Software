@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12336f"><title>Vyapar Mela | Vyapar Book Bazaar</title>
+<meta name="theme-color" content="#12336f"><title>Gwalior Vyapar Mela | Vyapar Book Bazaar</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#12336f;--blue:#2457c5;--gold:#ffc43d;--bg:#f3f7ff;--line:#dce6f5;--muted:#64748b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#172554}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#172554;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,option{ -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .hero{background:radial-gradient(circle at 90% 8%,#ffc43d55,transparent 32%),linear-gradient(135deg,#0b1d43,#2457c5);color:white;padding:18px 16px 24px;border-radius:0 0 25px 25px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:11px;letter-spacing:1.5px;color:#ffe39a;font-weight:800}
@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 </style></head>
 <body>
 <header class="hero"><div class="top"><div class="brand">VYAPAR BOOK BAZAAR PRESENTS</div><button class="back" onclick="location.href='./index.html'">← Back to Bazaar</button></div>
-<h1>🎡 Vyapar Mela</h1><p>Discover fair stalls, street vendors, products and canopy numbers — from anywhere in India.</p>
+<h1>🎡 Gwalior Vyapar Mela</h1><p>Discover fair stalls, street vendors, products and canopy numbers — from anywhere in India.</p>
 <div class="search"><input id="search" placeholder="Search canopy number, stall, shop or product..." oninput="renderStalls()"><button onclick="renderStalls()">Search</button></div></header>
 <main class="wrap">
 <div class="quick">
@@ -63,6 +63,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 <div class="notice full"><b>Registration fee: ₹499 for this Mela only.</b><br>Pay the organiser using the UPI details shared by the organiser, then enter the UPI transaction reference (UTR) below. The fee is charged once per account for this Mela. A new Mela requires a new registration.</div>
  <label class="field full">UPI Transaction ID / UTR (if already paid)<input id="aUtr" maxlength="80" placeholder="Enter UTR after making payment"></label>
  <button class="primary" style="margin-top:11px" onclick="submitApplication()">Submit Application</button><p id="applyMsg" class="muted"></p></div></section>
+<section id="ownerPanel" class="hidden"><div class="head"><h2>🏪 My Mela Stall & Items</h2><span class="muted">Only your stall</span></div><div id="ownerStallArea"></div></section>
 <section id="adminPanel" class="hidden"><div class="head"><h2>🛡️ Mela Admin Dashboard</h2><button class="secondary" onclick="logout()">Logout</button></div>
 <div class="panel"><h3>Create / Update Fair</h3><div class="form">
 <label class="field full">Fair Name<input id="eName"></label><label class="field">Year<input id="eYear" type="number"></label><label class="field">City / Location<input id="eLocation"></label>
@@ -90,7 +91,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 <div class="muted">Counts are for the selected Mela. Each application row below shows the owner's name, mobile number, business name, stall type and payment status.</div>
 </div>
 <div class="panel"><h3>Vendor Applications</h3><div id="applicationList" class="muted">Loading...</div></div></section>
-<div class="foot">Vyapar Mela • Vyapar Book Bazaar</div></main>
+<div class="foot">Gwalior Vyapar Mela • Vyapar Book Bazaar</div></main>
 <script>
 const SUPABASE_URL='https://fhxyeccekxbwergdwthx.supabase.co';
 const SUPABASE_KEY='sb_publishable_Zu3FsfPnBuhjh9l_4TfWYw_v7-MWH62';
@@ -127,12 +128,12 @@ async function selectEvent(id){
 }
 function renderStalls(){
  const q=$('search').value.trim().toLowerCase();
- const list=stalls.filter(s=>(admin||s.approval_status==='approved')&&(typeFilter==='all'||s.stall_type===typeFilter)&&(catFilter==='all'||s.category===catFilter)&&(!q||[s.chhatri_number,s.business_name,s.category,s.description,s.address,s.owner_name].join(' ').toLowerCase().includes(q)));
+ const list=stalls.filter(s=>(admin||s.approval_status==='approved')&&(typeFilter==='all'||s.stall_type===typeFilter)&&(catFilter==='all'||s.category===catFilter)&&(!q||[s.chhatri_number,s.business_name,s.category,s.description,s.address,s.owner_name,(s.catalogue||[]).map(x=>x.name).join(' ')].join(' ').toLowerCase().includes(q)));
  $('count').textContent=`${list.length} stalls`;
- $('stallGrid').innerHTML=list.length?list.map(s=>`<article class="stall"><div class="photo">${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.business_name)}" loading="lazy" onerror="this.parentElement.textContent='🎪'">`:s.stall_type==='thela'?'🛺':'🏬'}</div><div class="body"><span class="number">Canopy No. ${esc(s.chhatri_number??'Not assigned')}</span><h3>${esc(s.business_name)}</h3><div class="desc">${esc(s.description||catName(s.category))}</div><div class="meta">${s.stall_type==='thela'?'🛺 Street Vendor':'🏬 Shop'} · ${esc(catName(s.category))}</div>${admin?`<div class="muted">Status: ${esc(s.approval_status)}</div>`:''}<div class="actions">${s.phone?`<a href="tel:${esc(s.phone)}">Call</a>`:''}<button type="button" data-details="${esc(s.id)}">Details</button></div></div></article>`).join(''):'<div class="empty">No stalls found. Try another name, category or canopy number.</div>';
+ $('stallGrid').innerHTML=list.length?list.map(s=>`<article class="stall"><div class="photo">${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.business_name)}" loading="lazy" onerror="this.parentElement.textContent='🎪'">`:s.stall_type==='thela'?'🛺':'🏬'}</div><div class="body"><span class="number">Canopy No. ${esc(s.chhatri_number??'Not assigned')}</span><h3>${esc(s.business_name)}</h3><div class="desc">${esc(s.description||catName(s.category))}</div>${(s.catalogue||[]).length?`<div class="meta"><b>Items:</b> ${(s.catalogue||[]).slice(0,3).map(x=>`${x.photo?`<img src="${esc(x.photo)}" alt="" style="width:28px;height:28px;object-fit:cover;border-radius:5px;vertical-align:middle"> `:""}${esc(x.name)} ₹${esc(x.price||0)}`).join(" · ")}${s.catalogue.length>3?` · +${s.catalogue.length-3} more`:``}</div>`:""}<div class="meta">${s.stall_type==='thela'?'🛺 Street Vendor':'🏬 Shop'} · ${esc(catName(s.category))}</div>${admin?`<div class="muted">Status: ${esc(s.approval_status)}</div>`:''}<div class="actions">${s.phone?`<a href="tel:${esc(s.phone)}">Call</a>`:''}<button type="button" data-details="${esc(s.id)}">Details</button></div></div></article>`).join(''):'<div class="empty">No stalls found. Try another name, category or canopy number.</div>';
  $('stallGrid').querySelectorAll('[data-details]').forEach(b=>b.addEventListener('click',()=>showDetails(b.dataset.details)));
 }
-function showDetails(id){const s=stalls.find(x=>x.id===id);if(!s)return;alert(`Canopy No. ${s.chhatri_number||'Not assigned'}\n${s.business_name}\n${catName(s.category)}\n${s.description||''}\n${s.address||''}\n${s.phone?'Phone: '+s.phone:''}`)}
+function showDetails(id){const s=stalls.find(x=>x.id===id);if(!s)return;const items=(s.catalogue||[]).map(x=>`• ${x.name} — ₹${x.price||0} / ${x.unit||'piece'}`).join('\\n');alert(`Canopy No. ${s.chhatri_number||'Not assigned'}\\n${s.business_name}\\n${catName(s.category)}\\n${s.description||''}\\n${s.address||''}\\n${s.phone?'Phone: '+s.phone:''}\\n\\nITEMS\\n${items||'Items not added yet.'}`)}
 async function checkAuth(){
  const {data}=await db.auth.getSession();user=data.session?.user||null;
  $('authArea').innerHTML=user?`Logged in: ${esc(user.email||'Account')}`:`<div class="form"><label class="field full">Email<input id="loginEmail" type="email"></label><label class="field full">Password<input id="loginPass" type="password"></label></div><button class="secondary" onclick="login()">Login</button> <button class="secondary" onclick="signup()">Create Account</button><p class="muted">Login is required to submit a stall application.</p>`;
@@ -199,13 +200,47 @@ async function approveApplication(id){
  const upd=await db.from('mela_applications').update({status:'approved'}).eq('id',id);if(upd.error)alert('Stall created, but application status update failed: '+upd.error.message);await selectEvent(activeEvent.id)
 }
 async function rejectApplication(id){const {error}=await db.from('mela_applications').update({status:'rejected'}).eq('id',id);if(error)alert(error.message);else loadApplications()}
+async function loadOwnerStalls(){
+ if(!user)return;
+ const {data,error}=await db.from('mela_stalls').select('*').eq('created_by',user.id).order('created_at',{ascending:false});
+ if(error)return;
+ const own=data||[];
+ if(!own.length)return;
+ $('ownerPanel').classList.remove('hidden');
+ $('ownerStallArea').innerHTML=own.map(st=>`<div class="panel"><h3>${esc(st.business_name)} · Canopy ${esc(st.chhatri_number)}</h3><div class="muted">${esc(st.approval_status)} · ${esc(catName(st.category))}</div><div class="form" style="margin-top:10px"><label class="field">Item Name<input id="oi_name_${st.id}" placeholder="e.g. T-shirt"></label><label class="field">Price (₹)<input id="oi_price_${st.id}" type="number" min="0" step="0.01" placeholder="299"></label><label class="field">Unit<select id="oi_unit_${st.id}"><option>Piece</option><option>Pair</option><option>Kg</option><option>Packet</option><option>Dozen</option><option>Set</option></select></label><label class="field">Photo URL (optional)<input id="oi_photo_${st.id}" type="url" placeholder="https://..."></label><label class="field full">Details (optional)<input id="oi_desc_${st.id}" placeholder="Colour, size, model etc."></label></div><button class="primary" style="margin-top:10px" onclick="addOwnerItem('${st.id}')">+ Add Item</button><div id="oi_list_${st.id}"></div></div>`).join('');
+ own.forEach(st=>renderOwnerItems(st));
+}
+function renderOwnerItems(st){
+ const items=Array.isArray(st.catalogue)?st.catalogue:[];
+ const el=$('oi_list_'+st.id);if(!el)return;
+ el.innerHTML='<h4>Added items ('+items.length+')</h4>'+(items.map((it,i)=>`<div class="row"><div>${it.photo?`<img src="${esc(it.photo)}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;vertical-align:middle"> `:''}<b>${esc(it.name)}</b><div class="muted">₹${esc(it.price)} / ${esc(it.unit||'Piece')} ${esc(it.description||'')}</div></div><button class="danger" onclick="removeOwnerItem('${st.id}',${i})">Remove</button></div>`).join('')||'<p class="muted">No items added yet.</p>');
+}
+async function addOwnerItem(id){
+ const {data:st,error}=await db.from('mela_stalls').select('*').eq('id',id).eq('created_by',user.id).single();
+ if(error||!st)return alert('Your stall could not be loaded. Please refresh or contact the organiser.');
+ const name=$('oi_name_'+id).value.trim(),price=Number($('oi_price_'+id).value);
+ if(!name||$('oi_price_'+id).value===''||!Number.isFinite(price)||price<0)return alert('Enter item name and valid price.');
+ const items=Array.isArray(st.catalogue)?st.catalogue:[];
+ items.push({name,price,unit:$('oi_unit_'+id).value,photo:$('oi_photo_'+id).value.trim(),description:$('oi_desc_'+id).value.trim()});
+ const {error:upErr}=await db.from('mela_stalls').update({catalogue:items}).eq('id',id).eq('created_by',user.id);
+ if(upErr)return alert('Could not save item: '+upErr.message);
+ st.catalogue=items;renderOwnerItems(st);['oi_name_'+id,'oi_price_'+id,'oi_photo_'+id,'oi_desc_'+id].forEach(k=>$(k).value='');await selectEvent(activeEvent.id);
+}
+async function removeOwnerItem(id,index){
+ const {data:st,error}=await db.from('mela_stalls').select('*').eq('id',id).eq('created_by',user.id).single();
+ if(error||!st)return alert(error?.message||'Stall not found.');
+ const items=Array.isArray(st.catalogue)?st.catalogue:[];items.splice(index,1);
+ const {error:upErr}=await db.from('mela_stalls').update({catalogue:items}).eq('id',id).eq('created_by',user.id);
+ if(upErr)return alert(upErr.message);st.catalogue=items;renderOwnerItems(st);await selectEvent(activeEvent.id);
+}
 async function logout(){await db.auth.signOut();location.reload()}
 async function init(){
  fillCats();$('search').addEventListener('keydown',e=>{if(e.key==='Enter')renderStalls()});
  const {data}=await db.auth.getSession();user=data.session?.user||null;
  if(user){const a=await db.rpc('is_vyapar_admin');admin=a.data===true}
  if(admin)$('adminPanel').classList.remove('hidden');
- await loadEvents();await checkAuth()
+ await loadEvents();await checkAuth();await loadOwnerStalls()
 }
 init();
 </script></body></html>
+
