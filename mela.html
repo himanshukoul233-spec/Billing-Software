@@ -51,7 +51,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 <div class="tabs"><button id="allTab" class="active" onclick="setType('all')">All</button><button id="shopTab" onclick="setType('shop')">Shops</button><button id="thelaTab" onclick="setType('thela')">Street Vendors</button></div>
 <div id="stallGrid" class="grid"><div class="empty">Loading fair listings...</div></div>
 <div id="mapArea" class="panel"><h3>🗺️ Fair Ground Map</h3><p class="muted">The interactive ground map will appear here when the fair organiser provides the actual layout or map image. Use the canopy number and search above to locate a stall for now.</p></div>
-<div class="panel"><h3>Is your shop or cart part of this fair?</h3><p class="muted">Submit your stall details. Your listing will become public only after admin approval.</p><button class="primary" onclick="toggleApply()">Register a Stall</button></div>
+<div class="panel"><h3>Is your shop or cart part of this fair?</h3><p class="muted">Submit your stall details. The fee is ₹499 once for this Mela. Your listing becomes public only after payment verification and admin approval.</p><button class="primary" onclick="toggleApply()">Register a Stall</button></div>
 <section id="applyPanel" class="panel hidden"><h3>Stall Registration</h3><div id="authArea"></div><div id="applyForm" class="hidden">
 <div class="form">
 <label class="field">Stall Type<select id="aType"><option value="shop">Shop</option><option value="thela">Street Vendor / Cart</option></select></label>
@@ -60,7 +60,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 <label class="field">Mobile Number<input id="aPhone" inputmode="numeric"></label><label class="field">Category<select id="aCategory"></select></label>
 <label class="field full">Address / Stall Location<input id="aAddress"></label><label class="field full">Photo URL (optional)<input id="aPhoto" type="url" placeholder="https://..."></label>
 <label class="field full">Products / Description<textarea id="aDesc"></textarea></label></div>
-<button class="primary" style="margin-top:11px" onclick="submitApplication()">Submit Application</button><p id="applyMsg" class="muted"></p></div></section>
+<div class="notice full"><b>Registration fee: ₹499 for this Mela only.</b><br>Pay the organiser using the UPI details shared by the organiser, then enter the UPI transaction reference (UTR) below. The fee is charged once per account for this Mela. A new Mela requires a new registration.</div>
+ <label class="field full">UPI Transaction ID / UTR (if already paid)<input id="aUtr" maxlength="80" placeholder="Enter UTR after making payment"></label>
+ <button class="primary" style="margin-top:11px" onclick="submitApplication()">Submit Application</button><p id="applyMsg" class="muted"></p></div></section>
 <section id="adminPanel" class="hidden"><div class="head"><h2>🛡️ Mela Admin Dashboard</h2><button class="secondary" onclick="logout()">Logout</button></div>
 <div class="panel"><h3>Create / Update Fair</h3><div class="form">
 <label class="field full">Fair Name<input id="eName"></label><label class="field">Year<input id="eYear" type="number"></label><label class="field">City / Location<input id="eLocation"></label>
@@ -75,7 +77,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 <label class="field">Phone<input id="sPhone" inputmode="numeric"></label><label class="field">Category<select id="sCategory"></select></label>
 <label class="field full">Address / Location<input id="sAddress"></label><label class="field full">Photo URL<input id="sPhoto" type="url"></label>
 <label class="field full">Products / Description<textarea id="sDesc"></textarea></label>
-<label class="field">Visibility<select id="sApproval"><option value="approved">Approved / Live</option><option value="hidden">Hidden</option><option value="pending">Pending</option></select></label></div>
+<label class="field">Visibility<select id="sApproval"><option value="approved">Approved / Live</option><option value="hidden">Hidden</option><option value="pending">Pending</option></select></label>
+ <label class="field">₹499 Fee Status<select id="sPaymentStatus"><option value="paid">Paid / Verified</option><option value="waived">Waived by Admin</option><option value="pending">Pending</option></select></label></div>
 <button class="primary" style="margin-top:10px" onclick="saveStall()">Save Stall</button> <button class="secondary" onclick="resetStallForm()">New Stall</button><p id="stallMsg" class="muted"></p><div id="adminStallList"></div></div>
 <div class="panel"><h3>Vendor Applications</h3><div id="applicationList" class="muted">Loading...</div></div></section>
 <div class="foot">Vyapar Mela • Vyapar Book Bazaar</div></main>
@@ -130,9 +133,11 @@ async function login(){const {error}=await db.auth.signInWithPassword({email:$('
 async function signup(){const email=$('loginEmail').value,password=$('loginPass').value;if(password.length<6)return alert('Password must be at least 6 characters.');const {error}=await db.auth.signUp({email,password});alert(error?.message||'Account created. Verify your email first if email verification is enabled.');await checkAuth()}
 async function submitApplication(){
  if(!user||!activeEvent)return alert('Please log in and select a live fair first.');
- const p={event_id:activeEvent.id,stall_type:$('aType').value,chhatri_number:$('aNumber').value?Number($('aNumber').value):null,business_name:$('aName').value.trim(),owner_name:$('aOwner').value.trim(),phone:$('aPhone').value.trim(),category:$('aCategory').value,address:$('aAddress').value.trim(),photo_url:$('aPhoto').value.trim()||null,description:$('aDesc').value.trim(),applicant_id:user.id};
+ const utr=$('aUtr').value.trim();
+  const p={event_id:activeEvent.id,stall_type:$('aType').value,chhatri_number:$('aNumber').value?Number($('aNumber').value):null,business_name:$('aName').value.trim(),owner_name:$('aOwner').value.trim(),phone:$('aPhone').value.trim(),category:$('aCategory').value,address:$('aAddress').value.trim(),photo_url:$('aPhoto').value.trim()||null,description:$('aDesc').value.trim(),applicant_id:user.id,registration_fee:499,payment_status:utr?'submitted':'pending',payment_method:'UPI',payment_reference:utr||null,payment_submitted_at:utr?new Date().toISOString():null};
  if(!p.business_name||!p.owner_name||!/^\d{10}$/.test(p.phone))return alert('Enter the business name, owner name and a valid 10-digit mobile number.');
- const {error}=await db.from('mela_applications').insert(p);$('applyMsg').textContent=error?'Application failed: '+error.message:'Application submitted. It will be visible after admin approval.'
+ const {error}=await db.from('mela_applications').insert(p);
+  $('applyMsg').textContent=error?(error.code==='23505'?'You have already applied for this Mela. One ₹499 registration is allowed per account for this Mela.':'Application failed: '+error.message):'Application submitted. Fee status: '+(utr?'Payment submitted for verification.':'Payment pending. Please contact the organiser for UPI details.')+' Your stall will appear only after payment verification and admin approval.'
 }
 async function saveEvent(){
  if(!admin)return;const p={name:$('eName').value.trim(),year:Number($('eYear').value)||new Date().getFullYear(),location:$('eLocation').value.trim(),starts_on:$('eStart').value||null,ends_on:$('eEnd').value||null,status:$('eStatus').value,description:$('eDesc').value.trim()};
@@ -141,30 +146,39 @@ async function saveEvent(){
  if(r.error){$('eventMsg').textContent=r.error.message;return}$('eventMsg').textContent='Fair saved.';await loadEvents()
 }
 async function saveStall(){
- if(!admin||!activeEvent)return;const p={event_id:activeEvent.id,stall_type:$('sType').value,chhatri_number:Number($('sNumber').value),business_name:$('sName').value.trim(),owner_name:$('sOwner').value.trim(),phone:$('sPhone').value.trim(),category:$('sCategory').value,address:$('sAddress').value.trim(),photo_url:$('sPhoto').value.trim()||null,description:$('sDesc').value.trim(),approval_status:$('sApproval').value};
+ if(!admin||!activeEvent)return;const p={event_id:activeEvent.id,stall_type:$('sType').value,chhatri_number:Number($('sNumber').value),business_name:$('sName').value.trim(),owner_name:$('sOwner').value.trim(),phone:$('sPhone').value.trim(),category:$('sCategory').value,address:$('sAddress').value.trim(),photo_url:$('sPhoto').value.trim()||null,description:$('sDesc').value.trim(),approval_status:$('sApproval').value,registration_fee:499,payment_status:$('sPaymentStatus').value,verified_by:$('sPaymentStatus').value==='paid'?user.id:null,paid_at:$('sPaymentStatus').value==='paid'?new Date().toISOString():null};
  if(!p.chhatri_number||!p.business_name)return alert('Canopy number and business name are required.');
  const r=editingStall?await db.from('mela_stalls').update(p).eq('id',editingStall):await db.from('mela_stalls').insert(p);
  $('stallMsg').textContent=r.error?r.error.message:'Stall saved.';if(!r.error){resetStallForm();await selectEvent(activeEvent.id)}
 }
-function resetStallForm(){editingStall=null;['sNumber','sName','sOwner','sPhone','sAddress','sPhoto','sDesc'].forEach(id=>$(id).value='');$('sApproval').value='approved'}
+function resetStallForm(){editingStall=null;['sNumber','sName','sOwner','sPhone','sAddress','sPhoto','sDesc'].forEach(id=>$(id).value='');$('sApproval').value='approved';$('sPaymentStatus').value='paid'}
 function renderAdminStalls(){
  $('adminStallList').innerHTML=stalls.map(s=>`<div class="row"><div><b>Canopy ${esc(s.chhatri_number)} · ${esc(s.business_name)}</b><div class="muted">${esc(s.approval_status)}</div></div><div><button class="secondary" data-edit="${esc(s.id)}">Edit</button> <button class="danger" data-delete="${esc(s.id)}">Delete</button></div></div>`).join('')||'No stalls added yet.';
  $('adminStallList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editStall(b.dataset.edit)));
  $('adminStallList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteStall(b.dataset.delete)));
 }
-function editStall(id){const s=stalls.find(x=>x.id===id);if(!s)return;editingStall=id;$('sType').value=s.stall_type;$('sNumber').value=s.chhatri_number;$('sName').value=s.business_name;$('sOwner').value=s.owner_name;$('sPhone').value=s.phone;$('sCategory').value=s.category;$('sAddress').value=s.address;$('sPhoto').value=s.photo_url||'';$('sDesc').value=s.description||'';$('sApproval').value=s.approval_status;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+function editStall(id){const s=stalls.find(x=>x.id===id);if(!s)return;editingStall=id;$('sType').value=s.stall_type;$('sNumber').value=s.chhatri_number;$('sName').value=s.business_name;$('sOwner').value=s.owner_name;$('sPhone').value=s.phone;$('sCategory').value=s.category;$('sAddress').value=s.address;$('sPhoto').value=s.photo_url||'';$('sDesc').value=s.description||'';$('sApproval').value=s.approval_status;$('sPaymentStatus').value=s.payment_status||'pending';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 async function deleteStall(id){if(!confirm('Delete this stall?'))return;const {error}=await db.from('mela_stalls').delete().eq('id',id);if(error)alert(error.message);else await selectEvent(activeEvent.id)}
 async function loadApplications(){
  if(!admin||!activeEvent)return;const {data,error}=await db.from('mela_applications').select('*').eq('event_id',activeEvent.id).order('created_at',{ascending:false});
  if(error){$('applicationList').textContent=error.message;return}
- $('applicationList').innerHTML=(data||[]).map(a=>`<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">${esc(a.phone)} · ${esc(catName(a.category))} · ${esc(a.chhatri_number||'Canopy number pending')} · ${esc(a.status)}</div></div><div><button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`).join('')||'No applications yet.';
- $('applicationList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>approveApplication(b.dataset.approve)));
+ $('applicationList').innerHTML=(data||[]).map(a=>`<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">${esc(a.phone)} · ${esc(catName(a.category))} · ${esc(a.chhatri_number||'Canopy number pending')} · ${esc(a.status)}<br>Fee: ₹${esc(a.registration_fee||499)} · Payment: <b>${esc(a.payment_status||'pending')}</b>${a.payment_reference?' · UTR: '+esc(a.payment_reference):''}</div></div><div>${a.payment_status!=='paid'?`<button class="secondary" data-paid="${esc(a.id)}">Verify ₹499</button> `:''}<button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`).join('')||'No applications yet.';
+ $('applicationList').querySelectorAll('[data-paid]').forEach(b=>b.addEventListener('click',()=>verifyApplicationPayment(b.dataset.paid)));
+  $('applicationList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>approveApplication(b.dataset.approve)));
  $('applicationList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>rejectApplication(b.dataset.reject)));
+}
+async function verifyApplicationPayment(id){
+ const {data:a,error}=await db.from('mela_applications').select('*').eq('id',id).single();
+ if(error||!a)return alert(error?.message||'Application not found.');
+ if(!confirm('Have you checked your bank/UPI statement and confirmed receipt of ₹499 for this Mela?'))return;
+ const {error:upErr}=await db.from('mela_applications').update({payment_status:'paid',paid_at:new Date().toISOString(),verified_by:user.id}).eq('id',id);
+ if(upErr)alert(upErr.message);else await loadApplications();
 }
 async function approveApplication(id){
  const {data:a,error}=await db.from('mela_applications').select('*').eq('id',id).single();if(error||!a)return alert(error?.message||'Application not found.');
+ if(a.payment_status!=='paid')return alert('First verify receipt of ₹499, then approve this stall.');
  const n=a.chhatri_number||Number(prompt('Enter canopy number, for example 101:'));if(!n)return;
- const ins=await db.from('mela_stalls').insert({event_id:a.event_id,stall_type:a.stall_type,chhatri_number:n,business_name:a.business_name,owner_name:a.owner_name,phone:a.phone,category:a.category,description:a.description,address:a.address,photo_url:a.photo_url,approval_status:'approved',created_by:a.applicant_id});
+ const ins=await db.from('mela_stalls').insert({event_id:a.event_id,stall_type:a.stall_type,chhatri_number:n,business_name:a.business_name,owner_name:a.owner_name,phone:a.phone,category:a.category,description:a.description,address:a.address,photo_url:a.photo_url,approval_status:'approved',created_by:a.applicant_id,registration_fee:499,payment_status:'paid',payment_reference:a.payment_reference,paid_at:a.paid_at,verified_by:a.verified_by});
  if(ins.error)return alert('Could not create stall: '+ins.error.message);
  const upd=await db.from('mela_applications').update({status:'approved'}).eq('id',id);if(upd.error)alert('Stall created, but application status update failed: '+upd.error.message);await selectEvent(activeEvent.id)
 }
