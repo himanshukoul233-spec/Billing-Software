@@ -1,0 +1,42 @@
+# Vyapar Mela — Upload Instructions
+
+## File to upload
+Upload `mela.html` to the ROOT of your existing GitHub repository:
+`himanshukoul233-spec/Billing-Software`
+
+It must sit beside the existing `index.html`, not inside `oneapp-test`.
+
+## Add the Mela entry to the main home screen
+Open the root `index.html` in GitHub and find the area where the existing Customer / Shopkeeper / Vendor selection buttons are shown.
+Add a new button beside those choices:
+
+```html
+<button onclick="location.href='./mela.html'">
+  🎡 Vyapar Mela
+  <small>मेले की दुकानें, ठेले और छतरी नंबर खोजें</small>
+</button>
+```
+
+Use the same CSS class as the other choice buttons if the existing page has one. This is an additive link; do not replace the existing buttons or app code.
+
+## Database already prepared
+The separate Mela tables were created in the connected Supabase project:
+- `mela_events`
+- `mela_stalls`
+- `mela_applications`
+
+Existing Bazaar tables and orders were not altered.
+
+## How to use after upload
+1. Sign in to the app using an account that is already registered in the existing `admin_users` table.
+2. The Mela Admin Dashboard appears only if `is_vyapar_admin()` returns true.
+3. Create the fair, set its name, location, dates and status.
+4. Set status to `Live` only when ready for public viewing.
+5. Add stalls with unique numeric chhatri numbers (e.g. 101, 102, 103).
+6. Review shopkeeper applications and approve/reject them.
+
+## Important current limitations
+- The ground map panel is a placeholder until a real ground-plan image/layout is supplied.
+- Stall photos use a public image URL field; an upload-to-Storage photo uploader is not included in this first version.
+- Applications require users to sign in. Email confirmation settings on Supabase may require the applicant to verify their email.
+- Do not create fake stall entries. Only add actual fair vendors.
