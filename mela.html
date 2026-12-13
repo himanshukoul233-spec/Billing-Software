@@ -90,7 +90,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 </div>
 <div class="muted">Counts are for the selected Mela. Each application row below shows the owner's name, mobile number, business name, stall type and payment status.</div>
 </div>
-<div class="panel"><h3>Vendor Applications</h3><div id="applicationList" class="muted">Loading...</div></div></section>
+<div class="panel"><h3>📋 New Registrations & Approval</h3><p class="muted">Har application ka registration date/time dekhein. Pehle applicant ko call ya WhatsApp karein, payment verify karein, phir Approve dabayein.</p><button class="secondary" onclick="loadApplications()">↻ Refresh Applications</button><div id="applicationList" class="muted" style="margin-top:10px">Loading...</div></div></section>
 <div class="foot">Gwalior Vyapar Mela • Vyapar Book Bazaar</div></main>
 <script>
 const SUPABASE_URL='https://fhxyeccekxbwergdwthx.supabase.co';
@@ -179,7 +179,7 @@ async function loadApplications(){
  $('todayShops').textContent=todayApps.filter(a=>a.stall_type==='shop').length;
  $('todayThelas').textContent=todayApps.filter(a=>a.stall_type==='thela').length;
  $('allApplications').textContent=apps.length;
- $('applicationList').innerHTML=apps.map(a=>`<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">${esc(a.phone)} · ${esc(catName(a.category))} · ${esc(a.chhatri_number||'Canopy number pending')} · ${esc(a.status)}<br>Fee: ₹${esc(a.registration_fee||499)} · Payment: <b>${esc(a.payment_status||'pending')}</b>${a.payment_reference?' · UTR: '+esc(a.payment_reference):''}</div></div><div>${a.payment_status!=='paid'?`<button class="secondary" data-paid="${esc(a.id)}">Verify ₹499</button> `:''}<button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`).join('')||'No applications yet.';
+ $('applicationList').innerHTML=apps.map(a=>{const digits=String(a.phone||'').replace(/\D/g,'');const wa=digits.length===10?'91'+digits:digits;const when=a.created_at?new Date(a.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Time not available';const msg=encodeURIComponent('Namaste '+(a.owner_name||'')+', aapki '+(activeEvent?.name||'Vyapar Mela')+' ke liye '+(a.business_name||'stall')+' registration request mili hai. Kripya registration aur ₹499 fee verification ke liye humse sampark karein.');return `<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">📅 Registered: <b>${esc(when)}</b><br>📞 ${esc(a.phone)} · ${esc(catName(a.category))} · ${esc(a.chhatri_number||'Canopy number pending')}<br>Status: <b>${esc(a.status||'pending')}</b><br>Fee: ₹${esc(a.registration_fee||499)} · Payment: <b>${esc(a.payment_status||'pending')}</b>${a.payment_reference?' · UTR: '+esc(a.payment_reference):''}</div><div class="actions" style="margin-top:8px">${digits?`<a href="tel:${esc(digits)}">📞 Call Applicant</a><a target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}?text=${msg}">WhatsApp Applicant</a>`:''}</div></div><div>${a.payment_status!=='paid'?`<button class="secondary" data-paid="${esc(a.id)}">Verify ₹499</button> `:''}<button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`}).join('')||'No applications yet.';
  $('applicationList').querySelectorAll('[data-paid]').forEach(b=>b.addEventListener('click',()=>verifyApplicationPayment(b.dataset.paid)));
   $('applicationList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>approveApplication(b.dataset.approve)));
  $('applicationList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>rejectApplication(b.dataset.reject)));
@@ -243,4 +243,3 @@ async function init(){
 }
 init();
 </script></body></html>
-
