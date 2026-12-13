@@ -64,7 +64,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
  <label class="field full">UPI Transaction ID / UTR (if already paid)<input id="aUtr" maxlength="80" placeholder="Enter UTR after making payment"></label>
  <button class="primary" style="margin-top:11px" onclick="submitApplication()">Submit Application</button><p id="applyMsg" class="muted"></p></div></section>
 <section id="ownerPanel" class="hidden"><div class="head"><h2>🏪 My Mela Stall & Items</h2><span class="muted">Only your stall</span></div><div id="ownerStallArea"></div></section>
-<section id="adminPanel" class="hidden"><div class="head"><h2>🛡️ Mela Admin Dashboard</h2><button class="secondary" onclick="logout()">Logout</button></div>
+<section id="adminPanel" class="hidden"><div class="head"><h2>🛡️ Mela Admin Dashboard</h2><div><button class="secondary" onclick="refreshAdmin()">↻ Refresh</button> <button class="secondary" onclick="logout()">Logout</button></div></div>
 <div class="panel"><h3>Create / Update Fair</h3><div class="form">
 <label class="field full">Fair Name<input id="eName"></label><label class="field">Year<input id="eYear" type="number"></label><label class="field">City / Location<input id="eLocation"></label>
 <label class="field">Start Date<input id="eStart" type="date"></label><label class="field">End Date<input id="eEnd" type="date"></label>
@@ -179,7 +179,7 @@ async function loadApplications(){
  $('todayShops').textContent=todayApps.filter(a=>a.stall_type==='shop').length;
  $('todayThelas').textContent=todayApps.filter(a=>a.stall_type==='thela').length;
  $('allApplications').textContent=apps.length;
- $('applicationList').innerHTML=apps.map(a=>{const digits=String(a.phone||'').replace(/\D/g,'');const wa=digits.length===10?'91'+digits:digits;const when=a.created_at?new Date(a.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Time not available';const msg=encodeURIComponent('Namaste '+(a.owner_name||'')+', aapki '+(activeEvent?.name||'Vyapar Mela')+' ke liye '+(a.business_name||'stall')+' registration request mili hai. Kripya registration aur ₹499 fee verification ke liye humse sampark karein.');return `<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">📅 Registered: <b>${esc(when)}</b><br>📞 ${esc(a.phone)} · ${esc(catName(a.category))} · ${esc(a.chhatri_number||'Canopy number pending')}<br>Status: <b>${esc(a.status||'pending')}</b><br>Fee: ₹${esc(a.registration_fee||499)} · Payment: <b>${esc(a.payment_status||'pending')}</b>${a.payment_reference?' · UTR: '+esc(a.payment_reference):''}</div><div class="actions" style="margin-top:8px">${digits?`<a href="tel:${esc(digits)}">📞 Call Applicant</a><a target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}?text=${msg}">WhatsApp Applicant</a>`:''}</div></div><div>${a.payment_status!=='paid'?`<button class="secondary" data-paid="${esc(a.id)}">Verify ₹499</button> `:''}<button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`}).join('')||'No applications yet.';
+ $('applicationList').innerHTML=apps.map(a=>{const digits=String(a.phone||'').replace(/\D/g,'');const wa=digits.length===10?'91'+digits:digits;const when=a.created_at?new Date(a.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Time not available';const msg=encodeURIComponent('Namaste '+(a.owner_name||'')+', aapki '+(activeEvent?.name||'Vyapar Mela')+' ke liye '+(a.business_name||'stall')+' registration request mili hai. Kripya registration aur ₹499 fee verification ke liye humse sampark karein.');return `<div class="row"><div><b>${esc(a.business_name)} · ${esc(a.owner_name)}</b><div class="muted">📅 Registered: <b>${esc(when)}</b><br>📞 Mobile: <b>${esc(a.phone||'Not provided')}</b><br>🏬 Type: ${esc(a.stall_type==='thela'?'Street Vendor / Thela':'Shop')} · Category: ${esc(catName(a.category))}<br>☂️ Canopy: <b>${esc(a.chhatri_number||'Not assigned')}</b><br>📍 Address: ${esc(a.address||'Not provided')}<br>🧾 Description / Items: ${esc(a.description||'Not provided')}<br>Applicant ID: ${esc(a.applicant_id||'Not available')}<br>Status: <b>${esc(a.status||'pending')}</b><br>Fee: ₹${esc(a.registration_fee||499)} · Payment: <b>${esc(a.payment_status||'pending')}</b>${a.payment_reference?' · UTR: '+esc(a.payment_reference):''}${a.payment_submitted_at?' · UTR submitted: '+esc(new Date(a.payment_submitted_at).toLocaleString('en-IN')):''}</div><div class="actions" style="margin-top:8px">${digits?`<a href="tel:${esc(digits)}">📞 Call Applicant</a><a target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}?text=${msg}">WhatsApp Applicant</a>`:''}</div></div><div>${a.payment_status!=='paid'?`<button class="secondary" data-paid="${esc(a.id)}">Verify ₹499</button> `:''}<button class="secondary" data-approve="${esc(a.id)}">Approve</button> <button class="danger" data-reject="${esc(a.id)}">Reject</button></div></div>`}).join('')||'No applications yet.';
  $('applicationList').querySelectorAll('[data-paid]').forEach(b=>b.addEventListener('click',()=>verifyApplicationPayment(b.dataset.paid)));
   $('applicationList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>approveApplication(b.dataset.approve)));
  $('applicationList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>rejectApplication(b.dataset.reject)));
@@ -233,13 +233,33 @@ async function removeOwnerItem(id,index){
  const {error:upErr}=await db.from('mela_stalls').update({catalogue:items}).eq('id',id).eq('created_by',user.id);
  if(upErr)return alert(upErr.message);st.catalogue=items;renderOwnerItems(st);await selectEvent(activeEvent.id);
 }
+async function refreshAdmin(){
+ const {data}=await db.auth.getSession();user=data.session?.user||null;
+ if(!user){alert('Please log in with the organiser account first.');$('applyPanel').classList.remove('hidden');await checkAuth();return;}
+ await detectAdmin();
+ if(!admin){alert('This login is not listed as a Mela admin. Please check the admin_users record.');return;}
+ $('adminPanel').classList.remove('hidden');await loadEvents();$('adminPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
 async function logout(){await db.auth.signOut();location.reload()}
+async function detectAdmin(){
+ admin=false;
+ if(!user)return false;
+ // Primary check uses the database admin function.
+ const rpc=await db.rpc('is_vyapar_admin');
+ if(!rpc.error && rpc.data===true){admin=true;return true;}
+ // Fallback: verify the signed-in user's own admin_users row.
+ const direct=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(!direct.error && direct.data){admin=true;return true;}
+ console.warn('Admin verification failed',rpc.error?.message,direct.error?.message);
+ return false;
+}
 async function init(){
  fillCats();$('search').addEventListener('keydown',e=>{if(e.key==='Enter')renderStalls()});
- const {data}=await db.auth.getSession();user=data.session?.user||null;
- if(user){const a=await db.rpc('is_vyapar_admin');admin=a.data===true}
- if(admin)$('adminPanel').classList.remove('hidden');
- await loadEvents();await checkAuth();await loadOwnerStalls()
+ const {data,error}=await db.auth.getSession();user=data.session?.user||null;
+ if(user){await detectAdmin();}
+ if(admin){$('adminPanel').classList.remove('hidden');$('adminPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+ await loadEvents();await checkAuth();await loadOwnerStalls();
+ if(user && !admin){$('authArea').insertAdjacentHTML('beforeend','<p class="muted">Admin access is not enabled for this account. Please sign in with the organiser account.</p>');}
 }
 init();
 </script></body></html>
