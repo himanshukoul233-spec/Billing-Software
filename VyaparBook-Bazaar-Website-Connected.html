@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6f1">
+<title>VyaparBook Bazaar — आपका शहर, आपकी पसंद</title>
+<meta name="description" content="अपने आसपास की दुकानें, ठेले और भंडारे खोजें। VyaparBook Bazaar — स्थानीय व्यापार और समुदाय के लिए एक डिजिटल जगह।">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://vyaparbookbazaar.online/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f6f1;--white:#fffefa;--ink:#18251f;--green:#173e31;--green2:#285b47;--muted:#727b72;--line:#e7e5dc;--gold:#b69a63;--pale:#edf0e8;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans','Noto Sans Devanagari',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 56px));margin:auto}
+.top{height:35px;background:var(--green);color:#e9eee8;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+header{height:82px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:#f7f6f1ed;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:11px}.monogram{width:39px;height:39px;border:1px solid var(--gold);color:var(--green);display:grid;place-items:center;font-family:var(--serif);font-size:17px}.brandname{font-size:13px;letter-spacing:2px;font-weight:700}.brandname small{display:block;font-size:8px;letter-spacing:4px;color:var(--gold);margin-top:3px}.links{display:flex;gap:28px;align-items:center}.links a{font-size:11px;color:#59665d;transition:.2s}.links a:hover{color:var(--green)}.navright{display:flex;align-items:center;gap:15px}.navright .phone{font-size:10px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:14px 20px;font-size:11px;font-weight:700;letter-spacing:.2px;border:1px solid var(--green);transition:.2s;cursor:pointer}.btn-dark{background:var(--green);color:white}.btn-dark:hover{background:var(--green2);transform:translateY(-2px)}.btn-outline{color:var(--green);background:transparent}.btn-outline:hover{background:var(--pale)}.menu{display:none;background:none;border:0;font-size:23px;color:var(--green)}
+.hero{padding:86px 0 76px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:65px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}.eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}h1{font-family:var(--serif);font-weight:500;font-size:clamp(48px,6vw,76px);line-height:1.05;letter-spacing:-2px;margin:23px 0 20px;color:var(--green)}h1 em{font-style:normal;color:var(--gold)}.hero-copy{max-width:490px;color:#657168;font-size:14px;line-height:2}.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.micro{display:flex;align-items:center;gap:13px;margin-top:37px;color:#81877f;font-size:10px}.microline{height:1px;width:36px;background:var(--gold)}.hero-visual{height:475px;position:relative;background:#e8ebe2;overflow:hidden}.hero-visual img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72)}.visual-overlay{position:absolute;inset:0;background:linear-gradient(180deg,#14271c00 45%,#14271c88)}.visual-caption{position:absolute;left:30px;bottom:28px;color:white}.visual-caption small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#e4d4ae}.visual-caption strong{display:block;font-family:var(--serif);font-size:29px;font-weight:500;margin-top:7px}.visual-stamp{position:absolute;right:24px;top:24px;width:90px;height:90px;border:1px solid #ffffffa6;border-radius:50%;display:grid;place-items:center;color:white;text-align:center;font-size:9px;letter-spacing:1px;line-height:1.5}
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}.proof-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.proof-item{text-align:center;border-right:1px solid var(--line)}.proof-item:last-child{border:0}.proof-item strong{display:block;font-family:var(--serif);font-size:22px;color:var(--green);font-weight:500}.proof-item span{font-size:9px;letter-spacing:1.2px;color:#838980;text-transform:uppercase}
+.section{padding:92px 0}.section-head{max-width:600px;margin:0 auto 42px;text-align:center}.kicker{color:var(--gold);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700}.section h2{font-family:var(--serif);font-size:clamp(34px,4vw,48px);font-weight:500;line-height:1.15;color:var(--green);margin:13px 0}.section-head p{font-size:12px;line-height:1.9;color:var(--muted);margin:0}.categories{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.category{background:var(--white);border:1px solid var(--line);padding:22px 10px;text-align:center;transition:.25s}.category:hover{transform:translateY(-5px);border-color:#c5b58d;box-shadow:0 15px 30px #203c2810}.category .symbol{font-size:25px;margin-bottom:14px;filter:grayscale(.25)}.category b{display:block;font-size:11px;font-weight:600}.category small{display:block;font-size:9px;color:#92978f;margin-top:6px}
+.bhandara{background:#e9ede5}.bhandara-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.bhandara-art{min-height:370px;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.bhandara-art:before,.bhandara-art:after{content:"";position:absolute;border:1px solid #d6c69b55;border-radius:50%;width:310px;height:310px}.bhandara-art:after{width:245px;height:245px}.mandala{position:relative;z-index:1;text-align:center}.mandala span{display:block;font-size:65px}.mandala b{font-family:var(--serif);font-size:23px;font-weight:500;display:block;margin-top:14px}.mandala small{display:block;color:#d4c59e;font-size:9px;letter-spacing:2px;margin-top:8px}.bcopy h2{font-family:var(--serif);font-size:43px;font-weight:500;line-height:1.12;color:var(--green);margin:14px 0}.bcopy p{font-size:12px;line-height:2;color:#68746b}.ticks{padding:0;list-style:none;margin:23px 0;display:grid;gap:13px}.ticks li{font-size:11px;color:#48584d}.ticks li:before{content:"✦";color:var(--gold);margin-right:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:27px;border-top:1px solid var(--gold);background:#fffefa}.step .number{font-family:var(--serif);font-size:29px;color:var(--gold)}.step h3{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--green);margin:15px 0 8px}.step p{font-size:11px;line-height:1.9;color:var(--muted);margin:0}
+.business{background:var(--green);color:white;padding:75px 0}.business-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}.business .kicker{color:#d5bd86}.business h2{font-family:var(--serif);font-size:clamp(36px,4vw,49px);font-weight:500;line-height:1.12;margin:14px 0}.business p{color:#d0dbd2;font-size:12px;line-height:2;max-width:510px}.business .btn{background:var(--paper);color:var(--green);border-color:var(--paper);margin-top:15px}.business-points{display:grid;grid-template-columns:1fr 1fr;gap:10px}.business-point{border:1px solid #ffffff35;padding:22px}.business-point span{font-size:23px}.business-point b{display:block;font-size:11px;margin-top:13px}.business-point small{display:block;color:#c1d0c5;font-size:9px;margin-top:6px;line-height:1.6}
+.community{background:var(--white)}.trust-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.trust-stat{border:1px solid var(--line);padding:23px 10px;text-align:center;background:var(--paper)}.trust-stat strong{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--green);display:block}.trust-stat b{font-size:10px;display:block;margin-top:5px}.trust-stat small{font-size:9px;color:#8b938b;display:block;margin-top:5px}.review-head{display:flex;justify-content:space-between;align-items:end;margin:47px 0 16px}.review-head h3{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--green);margin:8px 0 0}.review-note{font-size:9px;color:#78847a;border:1px solid var(--line);padding:9px 12px}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.review-empty{grid-column:1/-1;border:1px dashed #c8cfc5;padding:28px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}.review-card{border:1px solid var(--line);padding:21px}.stars{color:var(--gold);letter-spacing:2px}.review-card p{font-size:11px;line-height:1.8;color:#69766c}.review-card b{font-size:10px}.review-card small{display:block;font-size:9px;color:#929a91;margin-top:5px}
+.advertise{background:#f0eee6}.adbox{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:35px 40px;border:1px solid #d9d5c8;background:#faf9f4}.adbox h2{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--green);margin:0 0 8px}.adbox p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.about{text-align:center;max-width:720px;margin:auto}.about p{font-size:12px;line-height:2;color:var(--muted)}
+footer{background:#102f25;color:#e9eee8;padding:55px 0 22px}.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding-bottom:38px}.foot .brandname{color:white}.foot p{font-size:10px;line-height:1.9;color:#b8c8bd;max-width:280px}.foot h4{font-size:10px;letter-spacing:1px;color:#d7c69d;margin:0 0 15px}.foot a{display:block;font-size:10px;color:#c4d1c8;margin:11px 0}.copyright{border-top:1px solid #ffffff24;padding-top:18px;display:flex;justify-content:space-between;gap:15px;font-size:9px;color:#aebfb4}
+@media(max-width:850px){.links{gap:14px}.links a{font-size:10px}.navright .phone{display:none}.hero-grid{gap:30px}.hero-visual{height:410px}.categories{grid-template-columns:repeat(3,1fr)}.bhandara-grid{gap:35px}.trust-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.wrap{width:calc(100% - 34px)}.top{font-size:8px;letter-spacing:.7px}.nav{height:70px}.links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);padding:20px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.navright .btn{display:none}.hero{padding:55px 0 50px}.hero-grid{grid-template-columns:1fr;gap:35px}h1{font-size:53px}.hero-copy{font-size:12px}.hero-visual{height:350px}.visual-caption{left:20px;bottom:20px}.visual-caption strong{font-size:24px}.proof-row{gap:5px}.proof-item strong{font-size:17px}.proof-item span{font-size:7px;letter-spacing:.5px}.section{padding:65px 0}.categories{grid-template-columns:repeat(2,1fr);gap:9px}.category{padding:18px 8px}.bhandara-grid,.business-grid{grid-template-columns:1fr;gap:30px}.bhandara-art{min-height:280px}.bcopy h2{font-size:37px}.steps{grid-template-columns:1fr;gap:10px}.step{padding:21px}.business{padding:60px 0}.business-points{gap:8px}.business-point{padding:15px}.trust-stats{gap:8px}.trust-stat{padding:17px 6px}.trust-stat strong{font-size:25px}.review-head{display:block}.review-note{display:inline-block;margin-top:12px}.review-grid{grid-template-columns:1fr}.adbox{padding:25px;display:block}.adbox .btn{margin-top:18px}.foot{grid-template-columns:1fr 1fr;gap:24px}.foot>div:first-child{grid-column:1/-1}.copyright{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="top">LOCAL COMMERCE · COMMUNITY · CONNECTION</div>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="monogram">VB</span><span class="brandname">VYAPARBOOK<small>BAZAAR</small></span></a>
+<nav class="links" id="links"><a href="#explore">Explore</a><a href="#bhandara">Bhandara Finder</a><a href="#business">For Businesses</a><a href="#community">Community</a><a href="#about">About</a></nav>
+<div class="navright"><span class="phone">MADE FOR LOCAL INDIA</span><a class="btn btn-dark" href="https://vyaparbook.online/">Open Bazaar ↗</a><button class="menu" id="menu" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow">A more connected neighbourhood</div><h1>आपका शहर,<br><em>आपका Bazaar.</em></h1>
+<p class="hero-copy">अपने आसपास की दुकानों और ठेलों को खोजें। पसंद का सामान चुनें, Pickup Order करें और अपने शहर के भंडारों की जानकारी भी एक ही जगह पाएं।</p>
+<div class="hero-actions"><a class="btn btn-dark" href="https://vyaparbook.online/">Explore Bazaar <span>→</span></a><a class="btn btn-outline" href="#business">Business जोड़ें</a></div>
+<div class="micro"><span class="microline"></span> LOCAL SHOPS · STREET VENDORS · COMMUNITY</div></div>
+<div class="hero-visual">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="A beautifully arranged local retail store">
+<div class="visual-overlay"></div><div class="visual-stamp">SHOP<br>LOCAL<br>✦<br>GROW<br>TOGETHER</div>
+<div class="visual-caption"><small>THE NEIGHBOURHOOD, REIMAGINED</small><strong>Closer to what matters.</strong></div>
+</div></div></section>
+<div class="proof"><div class="wrap proof-row"><div class="proof-item"><strong>One Platform</strong><span>Local discovery</span></div><div class="proof-item"><strong>Pickup First</strong><span>Shop at your pace</span></div><div class="proof-item"><strong>Made in India</strong><span>For local businesses</span></div></div></div>
+<section class="section" id="explore"><div class="wrap"><div class="section-head"><div class="kicker">Explore your neighbourhood</div><h2>हर रोज़ की ज़रूरत,<br>अब और करीब।</h2><p>किराना और मेडिकल स्टोर से लेकर सब्ज़ी वालों और आपके पसंदीदा स्ट्रीट फूड तक — अपने लोकल बिजनेस को डिजिटल पहचान दें।</p></div>
+<div class="categories">
+<a class="category" href="https://vyaparbook.online/"><div class="symbol">🛒</div><b>किराना स्टोर</b><small>Daily essentials</small></a>
+<a class="category" href="https://vyaparbook.online/"><div class="symbol">💊</div><b>मेडिकल स्टोर</b><small>Health & wellness</small></a>
+<a class="category" href="https://vyaparbook.online/"><div class="symbol">🥬</div><b>सब्ज़ी वाले</b><small>Fresh produce</small></a>
+<a class="category" href="https://vyaparbook.online/"><div class="symbol">🥟</div><b>Food & Snacks</b><small>Momos, chaat & more</small></a>
+<a class="category" href="https://vyaparbook.online/"><div class="symbol">📱</div><b>मोबाइल शॉप</b><small>Mobiles & accessories</small></a>
+<a class="category" href="https://vyaparbook.online/"><div class="symbol">👕</div><b>Fashion</b><small>Clothing & lifestyle</small></a>
+<a class="category" href="https://vyaparbook.online/"><div class="symbol">🏥</div><b>Clinic & OPD</b><small>Doctor token booking</small></a>
+</div></div></section>
+<section class="bhandara" id="bhandara"><div class="wrap bhandara-grid">
+<div class="bhandara-art"><div class="mandala"><span>🙏</span><b>Bhandara Finder</b><small>SHARE THE GOODNESS</small></div></div>
+<div class="bcopy"><div class="kicker">Community & devotion</div><h2>सेवा और श्रद्धा की जानकारी, एक जगह।</h2><p>अपने शहर में आज और आने वाले दिनों में होने वाले भंडारों की जानकारी खोजें। पता, समय और Map Location के साथ आयोजक भी अपना भंडारा जोड़ सकते हैं।</p>
+<ul class="ticks"><li>शहर और इलाके के अनुसार खोज</li><li>आज के और आने वाले भंडारे</li><li>Map Location और रास्ता देखें</li><li>आयोजकों के लिए Direct Listing</li></ul>
+<a class="btn btn-dark" href="https://vyaparbook.online/">Bhandara Finder खोलें →</a></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div class="kicker">Simple by design</div><h2>बस तीन आसान कदम।</h2><p>ग्राहकों और स्थानीय कारोबारियों के लिए एक सहज डिजिटल अनुभव।</p></div>
+<div class="steps"><article class="step"><div class="number">01</div><h3>Explore</h3><p>अपने आसपास दुकान, ठेला, सामान या भंडारा खोजें।</p></article><article class="step"><div class="number">02</div><h3>Choose</h3><p>पसंद का सामान और उपलब्ध दुकान चुनकर Pickup Order करें।</p></article><article class="step"><div class="number">03</div><h3>Connect</h3><p>दुकान से जुड़ें, तैयार ऑर्डर दुकान से स्वयं collect करें।</p></article></div></div></section>
+<section class="business" id="business"><div class="wrap business-grid"><div><div class="kicker">For local entrepreneurs</div><h2>आपका Business.<br>आपकी नई पहचान.</h2><p>दुकानदार हों या ठेला चलाते हों — VyaparBook Bazaar पर अपने बिजनेस को डिजिटल रूप से आगे बढ़ाने का मौका पाएं।</p><a class="btn" href="https://vyaparbook.online/">अपने Business को जोड़ें ↗</a></div>
+<div class="business-points"><div class="business-point"><span>🏪</span><b>Shopkeepers</b><small>दुकान और ऑर्डर मैनेज करें</small></div><div class="business-point"><span>🛺</span><b>Street Vendors</b><small>ठेले को ऑनलाइन पहचान दें</small></div><div class="business-point"><span>📦</span><b>Pickup Orders</b><small>ग्राहक दुकान से सामान लें</small></div><div class="business-point"><span>📊</span><b>Business Tools</b><small>अपने काम को व्यवस्थित करें</small></div><div class="business-point"><span>🩺</span><b>Doctors & Clinics</b><small>OPD token और patient queue</small></div></div></div></section>
+<section class="section community" id="community"><div class="wrap"><div class="section-head"><div class="kicker">Trust grows together</div><h2>एक बढ़ता हुआ स्थानीय समुदाय।</h2><p>यहाँ दिखने वाले आँकड़े और Reviews वास्तविक प्लेटफॉर्म डेटा से ही दिखाए जाएँगे।</p></div>
+<div class="trust-stats"><div class="trust-stat"><strong id="vbUsers">—</strong><b>Public Visitors</b><small>कितने अलग-अलग लोगों ने Bazaar खोला</small></div><div class="trust-stat"><strong id="vbBusinesses">—</strong><b>Registered Shops</b><small>रजिस्टर्ड दुकानें</small></div><div class="trust-stat"><strong id="vbCities">—</strong><b>Registered Vendors</b><small>रजिस्टर्ड ठेले और वेंडर्स</small></div><div class="trust-stat"><strong id="vbRating">—</strong><b>Average Rating</b><small><span id="vbReviewCount">0</span> genuine reviews</small></div></div>
+<div class="review-head"><div><div class="kicker">Words from our community</div><h3>लोग क्या कहते हैं</h3></div><span class="review-note">केवल वास्तविक ग्राहक Reviews</span></div>
+<div class="review-grid" id="vbReviewGrid"><div class="review-empty">अभी कोई प्रकाशित Review उपलब्ध नहीं है।<br>ग्राहकों के वास्तविक Reviews आने पर वे यहाँ दिखाई देंगे।</div>
+</div>
+<div class="review-submit" style="margin-top:28px;padding:22px;border:1px solid #e4e9e2;border-radius:18px;background:#fbfcf9;max-width:680px">
+ <h3 style="margin:0 0 8px;color:#173d2b">अपना अनुभव साझा करें</h3>
+ <p style="margin:0 0 16px;color:#647067">लॉगिन की ज़रूरत नहीं। आपका नाम और Review सार्वजनिक दिखेगा; फोन या ईमेल नहीं। Review जाँच के बाद प्रकाशित होगा।</p>
+ <form id="vbReviewForm">
+  <label for="vbReviewName" style="display:block;margin:10px 0 5px;font-weight:600">आपका नाम</label>
+  <input id="vbReviewName" maxlength="60" required autocomplete="name" placeholder="अपना नाम लिखें" style="width:100%;padding:12px;border:1px solid #cbd5c9;border-radius:10px;background:white">
+  <label for="vbReviewRating" style="display:block;margin:12px 0 5px;font-weight:600">आपकी Rating</label>
+  <select id="vbReviewRating" required style="width:100%;padding:12px;border:1px solid #cbd5c9;border-radius:10px;background:white">
+   <option value="5">★★★★★ — बहुत अच्छा</option><option value="4">★★★★☆ — अच्छा</option><option value="3">★★★☆☆ — ठीक है</option><option value="2">★★☆☆☆ — सुधार की ज़रूरत</option><option value="1">★☆☆☆☆ — खराब</option>
+  </select>
+  <label for="vbReviewText" style="display:block;margin:12px 0 5px;font-weight:600">आपका Review</label>
+  <textarea id="vbReviewText" maxlength="600" required rows="4" placeholder="VyaparBook Bazaar का आपका अनुभव..." style="width:100%;padding:12px;border:1px solid #cbd5c9;border-radius:10px;background:white;resize:vertical"></textarea>
+  <button type="submit" class="btn btn-dark" id="vbReviewSubmit" style="margin-top:14px;border:0;cursor:pointer">Submit Review</button>
+  <p id="vbReviewMessage" role="status" aria-live="polite" style="margin:10px 0 0;color:#526257"></p>
+ </form>
+</div>
+</div>
+</div></section>
+<section class="section advertise" id="advertise"><div class="wrap adbox"><div><div class="kicker">Reach your local audience</div><h2>अपने Business का प्रचार करें।</h2><p>VyaparBook Bazaar पर Paid Advertisement के लिए हमसे संपर्क करें। विज्ञापन भुगतान सत्यापन के बाद ही प्रकाशित होगा।</p></div><a class="btn btn-dark" href="https://wa.me/91923830125?text=Namaste%2C%20mujhe%20VyaparBook%20Bazaar%20par%20business%20advertisement%20karwana%20hai.">Advertise with us ↗</a></div></section>
+<section class="section" id="about"><div class="wrap about"><div class="kicker">Our purpose</div><h2>स्थानीय व्यापार को<br>डिजिटल दुनिया से जोड़ना।</h2><p>VyaparBook Bazaar का उद्देश्य ग्राहकों, दुकानदारों और स्थानीय वेंडर्स के बीच एक आसान डिजिटल कनेक्शन बनाना है। स्थानीय खरीदारी को सुविधाजनक बनाते हुए अपने शहर के कारोबार को आगे बढ़ाना।</p><p><b>Himanshu Koul</b><br>Founder & Owner · VyaparBook</p></div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><div><a class="brand" href="#home"><span class="monogram" style="color:white;border-color:#b69a63">VB</span><span class="brandname">VYAPARBOOK<small>BAZAAR</small></span></a><p>आपके शहर की दुकानें, ठेले और समुदाय — एक ही डिजिटल जगह पर।</p></div><div><h4>EXPLORE</h4><a href="#explore">Local Shops</a><a href="#bhandara">Bhandara Finder</a><a href="#community">Reviews & Users</a></div><div><h4>CONNECT</h4><a href="https://vyaparbook.online/">Open Bazaar</a><a href="https://wa.me/91923830125">Help & Support</a><a href="#advertise">Advertise</a></div></div><div class="copyright"><span>© 2026 VyaparBook Bazaar. All rights reserved.</span><span>Making Every Shop Smarter.</span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const VB_SUPABASE_URL="https://fhxyeccekxbwergdwthx.supabase.co";
+const VB_SUPABASE_KEY="sb_publishable_Zu3FsfPnBuhjh9l_4TfWYw_v7-MWH62";
+const vbDb=window.supabase?.createClient(VB_SUPABASE_URL,VB_SUPABASE_KEY);
+const vbVisitorId=(()=>{try{let id=localStorage.getItem('vb_public_visitor_id');if(!id){id=crypto.randomUUID();localStorage.setItem('vb_public_visitor_id',id);}return id;}catch(e){return crypto.randomUUID();}})();
+const vbNum=n=>Number(n||0).toLocaleString('en-IN');
+window.renderVyaparBookPublicStats=function(data){
+ if(!data)return;
+ const set=(id,value)=>{const el=document.getElementById(id);if(el&&value!==undefined&&value!==null)el.textContent=value};
+ set('vbUsers',vbNum(data.visitors));
+ set('vbBusinesses',vbNum(data.shops));
+ set('vbCities',vbNum(data.vendors));
+ set('vbRating',data.rating==null?'—':Number(data.rating).toFixed(1)+' / 5');
+ set('vbReviewCount',vbNum(data.reviewCount));
+ if(Array.isArray(data.reviews)){
+  const grid=document.getElementById('vbReviewGrid');grid.replaceChildren();
+  if(!data.reviews.length){grid.textContent='अभी कोई प्रकाशित Review उपलब्ध नहीं है।';return;}
+  data.reviews.slice(0,6).forEach(r=>{
+   const card=document.createElement('article');card.className='review-card';
+   const stars=document.createElement('div');stars.className='stars';stars.textContent='★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)));
+   const p=document.createElement('p');p.textContent=r.review_text||'';
+   const b=document.createElement('b');b.textContent=r.display_name||'Bazaar user';
+   const small=document.createElement('small');small.textContent=r.created_at?new Date(r.created_at).toLocaleDateString('hi-IN'): '';
+   card.append(stars,p,b,small);grid.append(card);
+  });
+ }
+};
+async function vbLoadPublicCommunity(){
+ if(!vbDb)return;
+ try{
+  const {data,error}=await vbDb.rpc('bazaar_public_stats',{p_visitor_id:vbVisitorId});
+  if(error)throw error;
+  const s=data||{};
+  const {data:reviews,error:reviewError}=await vbDb.from('bazaar_public_reviews')
+    .select('display_name,rating,review_text,created_at')
+    .eq('status','approved').order('created_at',{ascending:false}).limit(6);
+  if(reviewError)throw reviewError;
+  window.renderVyaparBookPublicStats({
+   visitors:s.visitors,shops:s.shops,vendors:s.vendors,
+   rating:s.rating,reviewCount:s.review_count,reviews:reviews||[]
+  });
+ }catch(e){console.warn('Public community data is not ready:',e.message||e);}
+}
+document.getElementById('vbReviewForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,button=document.getElementById('vbReviewSubmit'),msg=document.getElementById('vbReviewMessage');
+ if(!vbDb){msg.textContent='Review सेवा अभी उपलब्ध नहीं है।';return;}
+ const display_name=document.getElementById('vbReviewName').value.trim();
+ const rating=Number(document.getElementById('vbReviewRating').value);
+ const review_text=document.getElementById('vbReviewText').value.trim();
+ if(display_name.length<2||review_text.length<8){msg.textContent='नाम और कम से कम 8 अक्षरों का Review लिखें।';return;}
+ button.disabled=true;button.textContent='Submitting...';msg.textContent='';
+ try{
+  const {data,error}=await vbDb.rpc('bazaar_submit_public_review',{p_display_name:display_name,p_rating:rating,p_review_text:review_text,p_visitor_id:vbVisitorId});
+  if(error)throw error;
+  msg.textContent=data?.message||'धन्यवाद! आपका Review जाँच के लिए भेज दिया गया है।';
+  form.reset();
+ }catch(err){msg.textContent=err.message||'Review भेजा नहीं जा सका।';}
+ finally{button.disabled=false;button.textContent='Submit Review';}
+});
+vbLoadPublicCommunity();
+</script>
+</body></html>
