@@ -1,19 +1,18 @@
-/* VyaparBook Bazaar Service Worker
- * Provides app-shell caching, offline navigation fallback, and Web Push display.
- * Background push delivery also requires PushManager subscription setup in the app
- * and a secure server-side sender (for example, a Supabase Edge Function).
- */
 
-const CACHE_NAME = 'vyaparbook-bazaar-v2';
+/* Vyapar Book Bazaar - Service Worker */
+
+const CACHE_NAME = "vyapar-book-bazaar-v3";
+
 const APP_SHELL = [
-  './bazaar.html',
-  './bazaar-manifest.json',
-  './icons/bazaar-192.png',
-  './icons/bazaar-512.png',
-  './icons/bazaar-512-maskable.png'
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
-self.addEventListener('install', event => {
+// Install
+self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(APP_SHELL))
@@ -21,37 +20,55 @@ self.addEventListener('install', event => {
   );
 });
 
-self.addEventListener('activate', event => {
+// Activate
+self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
-// Offline fallback for app navigation; retain the original app-shell behavior.
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+// Offline support
+self.addEventListener("fetch", event => {
+  const request = event.request;
 
-  if (event.request.mode === 'navigate') {
+  if (
+    request.method !== "GET" ||
+    new URL(request.url).origin !== self.location.origin
+  ) {
+    return;
+  }
+
+  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request)
+      fetch(request)
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put('./bazaar.html', copy));
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(request, copy);
+            });
           }
           return response;
         })
-        .catch(() => caches.match('./bazaar.html'))
+        .catch(async () => {
+          return (
+            await caches.match(request) ||
+            await caches.match("./index.html") ||
+            await caches.match("./")
+          );
+        })
     );
   }
 });
 
-// Display a push message even when the PWA window is not open.
-self.addEventListener('push', event => {
+// Push notification
+self.addEventListener("push", event => {
   let payload = {};
 
   if (event.data) {
@@ -62,52 +79,67 @@ self.addEventListener('push', event => {
     }
   }
 
-  const title = payload.title || payload.notification?.title || 'VyaparBook Bazaar';
+  const title =
+    payload.title ||
+    payload.notification?.title ||
+    "Vyapar Book Bazaar";
+
   const options = {
-    body: payload.body || payload.message || payload.notification?.body || 'Aapke liye ek naya update hai.',
-    icon: payload.icon || './icons/bazaar-192.png',
-    badge: payload.badge || './icons/bazaar-192.png',
-    tag: payload.tag || payload.type || 'vyaparbook-bazaar-update',
-    renotify: Boolean(payload.renotify),
+    body:
+      payload.body ||
+      payload.message ||
+      payload.notification?.body ||
+      "Aapke liye ek naya update hai.",
+
+    icon: "./icon-192.png",
+    badge: "./icon-192.png",
+
+    tag: payload.tag || "vyapar-book-bazaar",
+    renotify: true,
+
     data: {
-      url: payload.url || payload.data?.url || './bazaar.html',
-      orderId: payload.order_id || payload.orderId || payload.data?.orderId || null,
-      type: payload.type || payload.data?.type || 'general'
+      url: payload.url || "./",
+      orderId: payload.order_id || payload.orderId || null
     }
   };
 
-  if (Array.isArray(payload.actions) && payload.actions.length) {
-    options.actions = payload.actions.slice(0, 2);
-  }
-
-  event.waitUntil(self.registration.showNotification(title, options));
-});
-
-// Open the relevant app page when the user taps a notification.
-self.addEventListener('notificationclick', event => {
-  event.notification.close();
-
-  const target = new URL(event.notification.data?.url || './bazaar.html', self.location.origin);
-  // Do not allow a push payload to navigate the app to an unrelated website.
-  const safeUrl = target.origin === self.location.origin ? target.href : new URL('./bazaar.html', self.location.origin).href;
-
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
-      for (const client of clientList) {
-        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
-          return client.focus().then(focusedClient => {
-            if ('navigate' in focusedClient && focusedClient.url !== safeUrl) {
-              return focusedClient.navigate(safeUrl);
-            }
-            return focusedClient;
-          });
-        }
-      }
-      return self.clients.openWindow(safeUrl);
-    })
+    self.registration.showNotification(title, options)
   );
 });
 
-self.addEventListener('notificationclose', event => {
-  // Reserved for optional notification-dismissal analytics; no data is sent here.
+// Notification click
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+
+  const requestedUrl = new URL(
+    event.notification.data?.url || "./",
+    self.location.origin
+  );
+
+  const targetUrl =
+    requestedUrl.origin === self.location.origin
+      ? requestedUrl.href
+      : new URL("./", self.location.origin).href;
+
+  event.waitUntil(
+    self.clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then(async clients => {
+      for (const client of clients) {
+        if ("focus" in client) {
+          await client.focus();
+
+          if ("navigate" in client) {
+            return client.navigate(targetUrl);
+          }
+
+          return client;
+        }
+      }
+
+      return self.clients.openWindow(targetUrl);
+    })
+  );
 });
